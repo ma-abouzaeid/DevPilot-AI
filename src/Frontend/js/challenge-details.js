@@ -246,8 +246,10 @@
                   '<i class="fa-solid fa-rotate"></i> Retry challenge</a>' +
                   '<a class="btn btn-outline-card" style="width:auto;" href="challenges.html">Back to list</a>' +
                   "</div>"
-                : '<button type="button" class="btn btn-primary mt-3" id="btn-submit">' +
-                  '<i class="fa-solid fa-paper-plane"></i> Submit solution</button>') +
+                : '<div class="d-flex flex-wrap gap-2 mt-3" id="challenge-submit-wrap" hidden>' +
+                  '<button type="button" class="btn btn-primary" id="btn-submit">' +
+                  '<i class="fa-solid fa-paper-plane"></i> Submit solution</button>' +
+                  "</div>") +
             "</div>" +
             '<div class="surface-card' + (showReview && latestAttempt ? "" : " d-none") + '" id="result-card">' +
             "<h2 class=\"h5 mb-3\">AI Feedback</h2><div id=\"result-body\"></div></div>" +
@@ -263,8 +265,23 @@
             document.getElementById("result-card").classList.remove("d-none");
         }
 
+        const submitWrap = document.getElementById("challenge-submit-wrap");
         const btnSubmit = document.getElementById("btn-submit");
-        if (btnSubmit) {
+        if (btnSubmit && submitWrap) {
+            const baseline = String(editorCode || "");
+            let submitted = false;
+
+            function refreshSubmitVisibility() {
+                if (submitted) {
+                    submitWrap.hidden = true;
+                    return;
+                }
+                submitWrap.hidden = textarea.value === baseline;
+            }
+
+            textarea.addEventListener("input", refreshSubmitVisibility);
+            refreshSubmitVisibility();
+
             btnSubmit.addEventListener("click", async function () {
                 const code = textarea.value.trim();
                 if (!code) {
@@ -280,10 +297,13 @@
                         body: JSON.stringify({ submittedCode: code })
                     });
                     if (!submitRes.ok || !submitRes.data) throw new Error(submitRes.message || "Evaluation failed");
+                    submitted = true;
+                    submitWrap.hidden = true;
+                    textarea.readOnly = true;
+                    textarea.classList.add("is-readonly");
                     renderResult(submitRes.data);
                 } catch (err) {
                     showAlert(err.message || "Evaluation failed", "danger");
-                } finally {
                     btnSubmit.disabled = false;
                     btnSubmit.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit solution';
                 }

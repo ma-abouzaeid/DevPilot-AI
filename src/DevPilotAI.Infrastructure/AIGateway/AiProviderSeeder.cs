@@ -11,11 +11,11 @@ public static class AiProviderSeeder
 {
     private static readonly (string Name, string BaseUrl, string ApiKeyConfigName, int Priority, string Model, int Context)[] Providers =
     [
-        // gemini-2.0-flash was shut down (404). Google replacement: gemini-3.8-flash.
-        ("Gemini", "https://generativelanguage.googleapis.com/v1beta", "AIGateway:GeminiApiKey", 1, "gemini-3.8-flash", 1_000_000),
+        // gemini-3.8-flash is free but often 503 (high demand). Prefer free high-throughput lite.
+        ("Gemini", "https://generativelanguage.googleapis.com/v1beta", "AIGateway:GeminiApiKey", 1, "gemini-3.5-flash-lite", 1_000_000),
         ("Groq", "https://api.groq.com/openai/v1", "AIGateway:GroqApiKey", 2, "openai/gpt-oss-120b", 131_072),
         ("NVIDIA", "https://integrate.api.nvidia.com/v1", "AIGateway:NvidiaApiKey", 3, "nvidia/nemotron-3.5-lightning-30b-a3b", 262_144),
-        // qwen/qwen3-coder:free was retired (404). Use OpenRouter free router.
+        // qwen/qwen3-coder:free was retired (404). openrouter/free auto-picks a live free model.
         ("OpenRouter", "https://openrouter.ai/api/v1", "AIGateway:OpenRouterApiKey", 4, "openrouter/free", 200_000)
     ];
 
