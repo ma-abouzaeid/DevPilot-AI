@@ -69,7 +69,10 @@ public record SupportTicketMessageDto(
     string SenderName,
     bool IsFromAdmin,
     string Body,
-    DateTime CreatedAt
+    DateTime CreatedAt,
+    string? AttachmentUrl = null,
+    string? AttachmentContentType = null,
+    string? AttachmentFileName = null
 );
 
 public record AdminNotificationDto(

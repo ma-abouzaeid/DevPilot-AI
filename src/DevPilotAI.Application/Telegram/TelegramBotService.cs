@@ -67,9 +67,18 @@ public class TelegramBotService : ITelegramBotService
             var chatId = message.GetProperty("chat").GetProperty("id").GetInt64();
             var text = message.TryGetProperty("text", out var t) ? (t.GetString() ?? string.Empty).Trim() : string.Empty;
             string? photoFileId = null;
+            string? documentFileId = null;
+            string? documentFileName = null;
+            string? documentMime = null;
             if (message.TryGetProperty("photo", out var photos) && photos.ValueKind == JsonValueKind.Array && photos.GetArrayLength() > 0)
             {
                 photoFileId = photos[photos.GetArrayLength() - 1].GetProperty("file_id").GetString();
+            }
+            if (message.TryGetProperty("document", out var document) && document.ValueKind == JsonValueKind.Object)
+            {
+                documentFileId = document.TryGetProperty("file_id", out var df) ? df.GetString() : null;
+                documentFileName = document.TryGetProperty("file_name", out var dn) ? dn.GetString() : null;
+                documentMime = document.TryGetProperty("mime_type", out var dm) ? dm.GetString() : null;
             }
 
             var convo = await GetOrCreateConversationAsync(chatId, cancellationToken);
@@ -89,15 +98,33 @@ public class TelegramBotService : ITelegramBotService
                 return;
             }
 
-            if (!string.IsNullOrWhiteSpace(photoFileId) && convo.State == TelegramBotStates.PaymentAwaitProof)
+            if (convo.State == TelegramBotStates.PaymentAwaitProof)
             {
-                await HandlePaymentProofAsync(chatId, convo, photoFileId!, cancellationToken);
-                return;
+                if (!string.IsNullOrWhiteSpace(photoFileId))
+                {
+                    await HandlePaymentProofAsync(chatId, convo, photoFileId!, cancellationToken);
+                    return;
+                }
+
+                if (!string.IsNullOrWhiteSpace(documentFileId))
+                {
+                    await HandlePaymentProofAsync(
+                        chatId,
+                        convo,
+                        documentFileId!,
+                        cancellationToken,
+                        originalFileName: documentFileName,
+                        contentTypeHint: documentMime);
+                    return;
+                }
             }
 
             if (string.IsNullOrWhiteSpace(text))
             {
-                await _bot.SendMessageAsync(new TelegramOutgoingMessage(chatId, "Please send a text message, or tap Cancel."), cancellationToken);
+                await _bot.SendMessageAsync(new TelegramOutgoingMessage(chatId,
+                    convo.State == TelegramBotStates.PaymentAwaitProof
+                        ? "Please send a photo or file of the payment proof, or tap Cancel."
+                        : "Please send a text message, or tap Cancel."), cancellationToken);
                 return;
             }
 
@@ -260,7 +287,7 @@ public class TelegramBotService : ITelegramBotService
                 UserPrompt: userPrompt,
                 TaskType: "TelegramSupport",
                 UserId: linkedUserId,
-                Purpose: $"Telegram support: {Truncate(term, 100)}",
+                Purpose: $"Telegram chat {chatId}: {Truncate(term, 80)}",
                 MaxTokens: 1024,
                 Temperature: 0.3
             ), ct);
@@ -765,7 +792,13 @@ public class TelegramBotService : ITelegramBotService
             "This payment is not marked Paid in our system. Please send a screenshot/photo of the payment proof."), ct);
     }
 
-    private async Task HandlePaymentProofAsync(long chatId, TelegramConversation convo, string fileId, CancellationToken ct)
+    private async Task HandlePaymentProofAsync(
+        long chatId,
+        TelegramConversation convo,
+        string fileId,
+        CancellationToken ct,
+        string? originalFileName = null,
+        string? contentTypeHint = null)
     {
         var payload = ParsePayload(convo.PayloadJson);
         var merchantId = payload.GetProperty("merchantOrderId").GetString()!;
@@ -774,18 +807,21 @@ public class TelegramBotService : ITelegramBotService
         var file = await _bot.DownloadFileAsync(fileId, ct);
         if (file == null || file.Bytes.Length == 0)
         {
-            await _bot.SendMessageAsync(new TelegramOutgoingMessage(chatId, "Could not download the photo. Try again."), ct);
+            await _bot.SendMessageAsync(new TelegramOutgoingMessage(chatId, "Could not download the proof file. Try again."), ct);
             return;
         }
 
-        var relPath = await _attachments.SaveAsync(file.Bytes, file.MimeType ?? "image/jpeg", ct);
+        var contentType = contentTypeHint
+            ?? file.MimeType
+            ?? "application/octet-stream";
+        var relPath = await _attachments.SaveAsync(file.Bytes, contentType, ct, originalFileName);
         var ticket = await _tickets.CreateAsync(userId, new CreateSupportTicketDto
         {
             Title = $"Payment proof: {merchantId}",
             Description = $"User submitted payment proof for {merchantId} via Telegram. Status in DB was not Paid. Please review and activate if valid."
         }, ct);
 
-        // Attach proof as a ticket message owned by the user.
+        // Attach proof as a ticket message owned by the user (images now; any file type later).
         var msg = new SupportTicketMessage
         {
             SupportTicketId = ticket.SupportTicketId,
@@ -793,7 +829,7 @@ public class TelegramBotService : ITelegramBotService
             IsFromAdmin = false,
             Body = $"Payment proof attached for {merchantId}",
             AttachmentUrl = relPath,
-            AttachmentContentType = file.MimeType ?? "image/jpeg",
+            AttachmentContentType = contentType,
             CreatedAt = DateTime.UtcNow
         };
         _db.SupportTicketMessages.Add(msg);

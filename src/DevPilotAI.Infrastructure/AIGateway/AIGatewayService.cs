@@ -275,8 +275,24 @@ public class AIGatewayService : IAIGateway
         await _dbContext.SaveChangesAsync(cancellationToken);
 
         long? usageEventId = null;
-        if (request.UserId is int userId && userId > 0)
+        var telemetryUserId = request.UserId;
+        if (telemetryUserId is null or <= 0)
         {
+            // Anonymous Telegram/system calls still need an AI Usage row for admin diagnostics.
+            telemetryUserId = await _dbContext.UserRoles.AsNoTracking()
+                .Where(ur => ur.Role.Name == "Admin")
+                .OrderBy(ur => ur.UserId)
+                .Select(ur => (int?)ur.UserId)
+                .FirstOrDefaultAsync(cancellationToken)
+                ?? await _dbContext.Users.AsNoTracking()
+                    .OrderBy(u => u.UserId)
+                    .Select(u => (int?)u.UserId)
+                    .FirstOrDefaultAsync(cancellationToken);
+        }
+
+        if (telemetryUserId is int userId && userId > 0)
+        {
+            var isTelegram = string.Equals(request.TaskType, "TelegramSupport", StringComparison.OrdinalIgnoreCase);
             var usageEvent = new AIUsageEvent
             {
                 AIRequestId = aiReq.AIRequestId,
@@ -288,7 +304,7 @@ public class AIGatewayService : IAIGateway
                 InputTokens = promptTokens,
                 OutputTokens = completionTokens,
                 TotalTokens = promptTokens + completionTokens,
-                CostType = "Credits",
+                CostType = isTelegram ? "Free" : "Credits",
                 Status = success ? "Success" : "Failed",
                 CorrelationId = correlationId,
                 IdempotencyKey = Truncate(request.Purpose, 150),
@@ -578,10 +594,19 @@ public class AIGatewayService : IAIGateway
         if (json.RootElement.TryGetProperty("choices", out var choices) && choices.GetArrayLength() > 0)
         {
             var choice = choices[0];
-            if (choice.TryGetProperty("message", out var message)
-                && message.TryGetProperty("content", out var content))
+            if (choice.TryGetProperty("message", out var message))
             {
-                var text = content.GetString();
+                var text = ExtractMessageText(message);
+                if (!string.IsNullOrWhiteSpace(text))
+                {
+                    return text;
+                }
+            }
+
+            // Some NVIDIA / reasoning models stream-style fields on the choice itself.
+            if (choice.TryGetProperty("text", out var choiceText))
+            {
+                var text = choiceText.GetString();
                 if (!string.IsNullOrWhiteSpace(text))
                 {
                     return text;
@@ -589,7 +614,51 @@ public class AIGatewayService : IAIGateway
             }
         }
 
-        throw new HttpRequestException("OpenAI-compatible response did not contain message content.");
+        throw new HttpRequestException(
+            "OpenAI-compatible response did not contain message content. Body: " + Truncate(body, 500));
+    }
+
+    private static string? ExtractMessageText(JsonElement message)
+    {
+        if (message.TryGetProperty("content", out var content))
+        {
+            if (content.ValueKind == JsonValueKind.String)
+            {
+                var text = content.GetString();
+                if (!string.IsNullOrWhiteSpace(text)) return text;
+            }
+            else if (content.ValueKind == JsonValueKind.Array)
+            {
+                var sb = new StringBuilder();
+                foreach (var part in content.EnumerateArray())
+                {
+                    if (part.ValueKind == JsonValueKind.String)
+                    {
+                        sb.Append(part.GetString());
+                    }
+                    else if (part.ValueKind == JsonValueKind.Object &&
+                             part.TryGetProperty("text", out var partText))
+                    {
+                        sb.Append(partText.GetString());
+                    }
+                }
+
+                var joined = sb.ToString().Trim();
+                if (!string.IsNullOrWhiteSpace(joined)) return joined;
+            }
+        }
+
+        // NVIDIA Nemotron sometimes returns reasoning with empty content.
+        foreach (var key in new[] { "reasoning_content", "reasoning", "refusal" })
+        {
+            if (message.TryGetProperty(key, out var alt) && alt.ValueKind == JsonValueKind.String)
+            {
+                var text = alt.GetString();
+                if (!string.IsNullOrWhiteSpace(text)) return text;
+            }
+        }
+
+        return null;
     }
 
     private static int EstimateTokens(string? text) =>

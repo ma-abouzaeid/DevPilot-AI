@@ -2,6 +2,7 @@ using DevPilotAI.Application.Common;
 using DevPilotAI.Application.Common.Exceptions;
 using DevPilotAI.Application.Common.Interfaces;
 using DevPilotAI.Application.Support.DTOs;
+using System.IO;
 using DevPilotAI.Domain.Entities;
 using DevPilotAI.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -12,13 +13,16 @@ public class SupportTicketService : ISupportTicketService
 {
     private readonly IApplicationDbContext _db;
     private readonly ISupportTicketRealtime _realtime;
+    private readonly ITicketAttachmentStorage _attachments;
 
     public SupportTicketService(
         IApplicationDbContext db,
-        ISupportTicketRealtime realtime)
+        ISupportTicketRealtime realtime,
+        ITicketAttachmentStorage attachments)
     {
         _db = db;
         _realtime = realtime;
+        _attachments = attachments;
     }
 
     public async Task<SupportTicketDetailsDto> CreateAsync(
@@ -254,19 +258,37 @@ public class SupportTicketService : ISupportTicketService
     {
         await EnsureCanViewMessagesAsync(ticketId, userId, isAdmin, cancellationToken);
 
-        return await _db.SupportTicketMessages.AsNoTracking()
+        var rows = await _db.SupportTicketMessages.AsNoTracking()
             .Where(m => m.SupportTicketId == ticketId)
             .OrderBy(m => m.CreatedAt)
-            .Select(m => new SupportTicketMessageDto(
+            .Select(m => new
+            {
                 m.SupportTicketMessageId,
                 m.SupportTicketId,
                 m.SenderUserId,
-                m.SenderUser.Name,
+                SenderName = m.SenderUser.Name,
                 m.IsFromAdmin,
                 m.Body,
-                m.CreatedAt
-            ))
+                m.CreatedAt,
+                m.AttachmentUrl,
+                m.AttachmentContentType
+            })
             .ToListAsync(cancellationToken);
+
+        return rows.Select(m => new SupportTicketMessageDto(
+            m.SupportTicketMessageId,
+            m.SupportTicketId,
+            m.SenderUserId,
+            m.SenderName,
+            m.IsFromAdmin,
+            m.Body,
+            m.CreatedAt,
+            m.AttachmentUrl,
+            m.AttachmentContentType,
+            string.IsNullOrWhiteSpace(m.AttachmentUrl)
+                ? null
+                : _attachments.InferFileName(m.AttachmentUrl, m.AttachmentContentType)
+        )).ToList();
     }
 
     public async Task<SupportTicketMessageDto> SendMessageAsync(
@@ -331,7 +353,12 @@ public class SupportTicketService : ISupportTicketService
             senderName,
             message.IsFromAdmin,
             message.Body,
-            message.CreatedAt);
+            message.CreatedAt,
+            message.AttachmentUrl,
+            message.AttachmentContentType,
+            string.IsNullOrWhiteSpace(message.AttachmentUrl)
+                ? null
+                : _attachments.InferFileName(message.AttachmentUrl, message.AttachmentContentType));
 
         await _realtime.MessageReceivedAsync(ticketId, dto, cancellationToken);
 
@@ -397,18 +424,64 @@ public class SupportTicketService : ISupportTicketService
             .FirstOrDefaultAsync(t => t.SupportTicketId == ticketId, cancellationToken)
             ?? throw AppError.NotFound("Support ticket was not found.");
 
+        // Admins need Open-ticket attachments (e.g. Telegram payment proof) before Accept.
+        if (isAdmin)
+        {
+            return;
+        }
+
         var isOwner = ticket.CreatedByUserId == userId;
         var isAssignee = ticket.AssignedAdminUserId == userId;
 
         if (ticket.Status == SupportTicketStatus.Assigned || ticket.Status == SupportTicketStatus.Resolved)
         {
-            if (isOwner || isAssignee || isAdmin)
+            if (isOwner || isAssignee)
             {
                 return;
             }
         }
 
+        // Ticket owner can see their own attachments even while waiting for Accept.
+        if (isOwner && ticket.Status == SupportTicketStatus.Open)
+        {
+            return;
+        }
+
         throw AppError.Forbidden("You cannot view this conversation.");
+    }
+
+    public async Task<(byte[] Bytes, string ContentType, string FileName)?> GetMessageAttachmentAsync(
+        int ticketId,
+        long messageId,
+        int userId,
+        bool isAdmin,
+        CancellationToken cancellationToken = default)
+    {
+        await EnsureCanViewMessagesAsync(ticketId, userId, isAdmin, cancellationToken);
+
+        var message = await _db.SupportTicketMessages.AsNoTracking()
+            .FirstOrDefaultAsync(m =>
+                m.SupportTicketMessageId == messageId &&
+                m.SupportTicketId == ticketId,
+                cancellationToken);
+
+        if (message == null || string.IsNullOrWhiteSpace(message.AttachmentUrl))
+        {
+            return null;
+        }
+
+        var absolute = _attachments.ResolveAbsolutePath(message.AttachmentUrl);
+        if (absolute == null)
+        {
+            return null;
+        }
+
+        var bytes = await File.ReadAllBytesAsync(absolute, cancellationToken);
+        var contentType = string.IsNullOrWhiteSpace(message.AttachmentContentType)
+            ? "application/octet-stream"
+            : message.AttachmentContentType!;
+        var fileName = _attachments.InferFileName(message.AttachmentUrl, contentType);
+        return (bytes, contentType, fileName);
     }
 
     public async Task<IReadOnlyList<AdminNotificationDto>> ListAdminNotificationsAsync(

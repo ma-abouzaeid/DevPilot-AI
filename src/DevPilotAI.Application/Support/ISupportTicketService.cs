@@ -19,6 +19,12 @@ public interface ISupportTicketService
         CancellationToken cancellationToken = default,
         bool asAdmin = false);
     Task EnsureCanAccessChatAsync(int ticketId, int userId, bool isAdmin, CancellationToken cancellationToken = default);
+    Task<(byte[] Bytes, string ContentType, string FileName)?> GetMessageAttachmentAsync(
+        int ticketId,
+        long messageId,
+        int userId,
+        bool isAdmin,
+        CancellationToken cancellationToken = default);
     Task<IReadOnlyList<AdminNotificationDto>> ListAdminNotificationsAsync(
         int adminUserId,
         int take = 30,

@@ -94,6 +94,34 @@ public class SupportTicketsController : ControllerBase
         return Ok(ApiResponse<IReadOnlyList<SupportTicketMessageDto>>.SuccessResult(result, "Messages loaded.", GetTraceId()));
     }
 
+    [HttpGet("{ticketId:int}/messages/{messageId:long}/attachment")]
+    public async Task<IActionResult> GetMessageAttachment(
+        int ticketId,
+        long messageId,
+        [FromQuery] bool download = false,
+        CancellationToken cancellationToken = default)
+    {
+        var file = await _tickets.GetMessageAttachmentAsync(
+            ticketId,
+            messageId,
+            GetRequiredUserId(),
+            await IsAdminAsync(cancellationToken),
+            cancellationToken);
+
+        if (file == null)
+        {
+            return NotFound(ApiResponse<object?>.FailureResult("Attachment was not found.", "ATTACHMENT_NOT_FOUND", traceId: GetTraceId()));
+        }
+
+        var (bytes, contentType, fileName) = file.Value;
+        if (download)
+        {
+            return File(bytes, contentType, fileName);
+        }
+
+        return File(bytes, contentType);
+    }
+
     [HttpPost("{ticketId:int}/messages")]
     public async Task<IActionResult> SendMessage(int ticketId, [FromBody] SendSupportMessageDto dto, CancellationToken cancellationToken)
     {

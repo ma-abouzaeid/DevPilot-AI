@@ -15,7 +15,8 @@ public static class AiProviderSeeder
         ("Gemini", "https://generativelanguage.googleapis.com/v1beta", "AIGateway:GeminiApiKey", 1, "gemini-3.8-flash", 1_000_000),
         ("Groq", "https://api.groq.com/openai/v1", "AIGateway:GroqApiKey", 2, "openai/gpt-oss-120b", 131_072),
         ("NVIDIA", "https://integrate.api.nvidia.com/v1", "AIGateway:NvidiaApiKey", 3, "nvidia/nemotron-3.5-lightning-30b-a3b", 262_144),
-        ("OpenRouter", "https://openrouter.ai/api/v1", "AIGateway:OpenRouterApiKey", 4, "qwen/qwen3-coder:free", 262_144)
+        // qwen/qwen3-coder:free was retired (404). Use OpenRouter free router.
+        ("OpenRouter", "https://openrouter.ai/api/v1", "AIGateway:OpenRouterApiKey", 4, "openrouter/free", 200_000)
     ];
 
     public static async Task SeedAsync(IServiceProvider services, CancellationToken cancellationToken = default)
@@ -71,9 +72,11 @@ public static class AiProviderSeeder
             existing.ApiKeyConfigName = item.ApiKeyConfigName;
             existing.Priority = item.Priority;
 
-            if (existing.Status == ProviderStatus.Disabled)
+            if (existing.Status == ProviderStatus.Disabled || existing.Status == ProviderStatus.RateLimited)
             {
                 existing.Status = ProviderStatus.Active;
+                existing.RateLimitedUntil = null;
+                existing.LastError = null;
             }
 
             var activeModel = existing.Models.FirstOrDefault(m => m.IsActive);

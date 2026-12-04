@@ -1227,6 +1227,86 @@
         }
     });
 
+    function messageAttachmentMeta(msg) {
+        var url = msg.attachmentUrl || msg.AttachmentUrl || "";
+        if (!url) return null;
+        var messageId = msg.supportTicketMessageId || msg.SupportTicketMessageId;
+        var ticketId = msg.supportTicketId || msg.SupportTicketId || ticketsState.activeId;
+        var contentType = msg.attachmentContentType || msg.AttachmentContentType || "application/octet-stream";
+        var fileName = msg.attachmentFileName || msg.AttachmentFileName || "attachment";
+        return { messageId: messageId, ticketId: ticketId, contentType: contentType, fileName: fileName };
+    }
+
+    function renderAttachmentActions(meta) {
+        if (!meta || !meta.messageId || !meta.ticketId) return "";
+        return (
+            '<div class="ticket-attachment-actions">' +
+            '<button type="button" class="btn btn-outline-card btn-sm" data-att-action="show" data-ticket="' + meta.ticketId +
+            '" data-message="' + meta.messageId + '" data-type="' + escapeHtml(meta.contentType) + '">Show</button>' +
+            '<button type="button" class="btn btn-outline-card btn-sm" data-att-action="download" data-ticket="' + meta.ticketId +
+            '" data-message="' + meta.messageId + '" data-name="' + escapeHtml(meta.fileName) + '">Download</button>' +
+            '<span class="text-gray small">' + escapeHtml(meta.fileName) + "</span>" +
+            "</div>"
+        );
+    }
+
+    async function fetchTicketAttachmentBlob(ticketId, messageId, download) {
+        var base = (typeof window.API_BASE !== "undefined" && window.API_BASE) ? window.API_BASE : "";
+        var url = (base ? new URL("/api/support-tickets/" + ticketId + "/messages/" + messageId + "/attachment", base).href
+            : "/api/support-tickets/" + ticketId + "/messages/" + messageId + "/attachment") +
+            (download ? "?download=true" : "");
+        var token = window.DevPilotApi && window.DevPilotApi.getAccessToken ? window.DevPilotApi.getAccessToken() : null;
+        var headers = { "X-Correlation-ID": "admin-att-" + Date.now() };
+        if (token) headers.Authorization = window.DevPilotApi.formatBearer(token);
+        var res = await fetch(url, { headers: headers });
+        if (!res.ok) throw new Error("Could not load attachment (" + res.status + ").");
+        return {
+            blob: await res.blob(),
+            contentType: res.headers.get("Content-Type") || "application/octet-stream",
+            fileName: (res.headers.get("Content-Disposition") || "").match(/filename=\"?([^\";]+)\"?/)?.[1]
+        };
+    }
+
+    async function openTicketAttachment(ticketId, messageId, opts) {
+        opts = opts || {};
+        var result = await fetchTicketAttachmentBlob(ticketId, messageId, !!opts.download);
+        var objectUrl = URL.createObjectURL(result.blob);
+        if (opts.download) {
+            var a = document.createElement("a");
+            a.href = objectUrl;
+            a.download = opts.fileName || result.fileName || "attachment";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1500);
+            return;
+        }
+        window.open(objectUrl, "_blank", "noopener");
+        setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 60_000);
+    }
+
+    function bindAttachmentButtons(root) {
+        if (!root) return;
+        root.querySelectorAll("[data-att-action]").forEach(function (btn) {
+            btn.addEventListener("click", async function () {
+                var ticketId = Number(btn.getAttribute("data-ticket"));
+                var messageId = Number(btn.getAttribute("data-message"));
+                var action = btn.getAttribute("data-att-action");
+                btn.disabled = true;
+                try {
+                    await openTicketAttachment(ticketId, messageId, {
+                        download: action === "download",
+                        fileName: btn.getAttribute("data-name") || "attachment"
+                    });
+                } catch (err) {
+                    onError(err);
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+    }
+
     function appendAdminChatMessage(msg) {
         var box = document.getElementById("admin-chat-messages");
         if (!box) return;
@@ -1237,12 +1317,14 @@
         var row = document.createElement("div");
         row.className = "support-chat-bubble " + (fromAdmin ? "is-admin is-mine" : "is-user");
         var role = fromAdmin ? "Admin" : "User";
+        var att = renderAttachmentActions(messageAttachmentMeta(msg));
         row.innerHTML =
             '<div class="support-chat-meta"><span><span class="role-tag">' + role + "</span><strong>" +
             escapeHtml(msg.senderName || msg.SenderName || role) + "</strong></span>" +
             "<span>" + escapeHtml(formatTicketDate(msg.createdAt || msg.CreatedAt)) + "</span></div>" +
-            "<p>" + escapeHtml(msg.body || msg.Body || "") + "</p>";
+            "<p>" + escapeHtml(msg.body || msg.Body || "") + "</p>" + att;
         box.appendChild(row);
+        bindAttachmentButtons(row);
         box.scrollTop = box.scrollHeight;
     }
 
@@ -1352,6 +1434,26 @@
             chatHtml = '<div class="text-gray small mt-3">Accept the ticket to unlock chat with the user.</div>';
         }
 
+        var attachmentMessages = (messages || []).filter(function (m) {
+            return !!(m.attachmentUrl || m.AttachmentUrl);
+        });
+        var attachmentsHtml = "";
+        if (attachmentMessages.length) {
+            attachmentsHtml =
+                '<div class="ticket-attachments-panel mt-3">' +
+                "<strong>Attachments</strong>" +
+                attachmentMessages.map(function (m) {
+                    var meta = messageAttachmentMeta(m);
+                    return (
+                        '<div class="ticket-attachment-row">' +
+                        '<div class="text-gray small">' + escapeHtml(m.body || m.Body || "Attachment") + "</div>" +
+                        renderAttachmentActions(meta) +
+                        "</div>"
+                    );
+                }).join("") +
+                "</div>";
+        }
+
         var detail = document.getElementById("admin-ticket-detail");
         detail.innerHTML =
             '<div class="support-ticket-head">' +
@@ -1364,7 +1466,10 @@
             "<li><strong>User</strong> " + escapeHtml(userName) + "</li>" +
             "<li><strong>Admin</strong> " + escapeHtml(adminName) + "</li>" +
             "</ul>" +
+            attachmentsHtml +
             '<div class="d-flex flex-wrap gap-2 mt-3">' + actions + "</div>" + chatHtml;
+
+        bindAttachmentButtons(detail);
 
         var box = document.getElementById("admin-chat-messages");
         if (box) {
@@ -1463,10 +1568,12 @@
             var ticket = detailRes.data;
             var messages = [];
             var canChat = !!(ticket.canChat || ticket.CanChat);
-            var statusLower = String(ticket.status || ticket.Status || "").toLowerCase();
-            if (canChat || statusLower === "resolved") {
+            // Always load messages for admins so Open tickets show payment-proof attachments.
+            try {
                 var msgRes = await api("/api/support-tickets/" + ticketId + "/messages");
                 messages = msgRes.data || [];
+            } catch (msgErr) {
+                messages = [];
             }
             renderAdminTicketDetail(ticket, messages);
             await loadAdminTicketsList();
