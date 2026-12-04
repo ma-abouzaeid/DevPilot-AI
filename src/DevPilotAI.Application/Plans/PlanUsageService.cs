@@ -101,23 +101,15 @@ public class PlanUsageService : IPlanUsageService
 
         if (period != null)
         {
-            // Mid-month plan change: upgrading grants a full fresh credit pool.
+            // Plan change (upgrade, downgrade to Free after paid expiry, etc.):
+            // always grant a fresh pool for the active plan — never carry leftover credits.
             if (period.PlanId != plan.PlanId || period.CreditsAllocated != plan.CreditsPerPeriod)
             {
-                var isUpgrade = plan.CreditsPerPeriod > period.CreditsAllocated;
                 period.PlanId = plan.PlanId;
                 period.CreditsAllocated = plan.CreditsPerPeriod;
-                if (isUpgrade)
-                {
-                    period.CreditsUsed = 0;
-                    period.CreditsRefunded = 0;
-                    period.CreditsReserved = 0;
-                }
-                else if (period.CreditsUsed > period.CreditsAllocated)
-                {
-                    period.CreditsUsed = period.CreditsAllocated;
-                }
-
+                period.CreditsUsed = 0;
+                period.CreditsRefunded = 0;
+                period.CreditsReserved = 0;
                 period.UpdatedAt = DateTime.UtcNow;
                 await _db.SaveChangesAsync(cancellationToken);
             }
@@ -125,6 +117,7 @@ public class PlanUsageService : IPlanUsageService
             return period;
         }
 
+        // New calendar month → brand-new period at full plan credits (no carry-over).
         period = new UsagePeriod
         {
             UserId = userId,
@@ -408,41 +401,53 @@ public class PlanUsageService : IPlanUsageService
     private async Task<UserSubscription> GetActiveSubscriptionAsync(int userId, CancellationToken cancellationToken)
     {
         var now = DateTime.UtcNow;
-        var subscription = await _db.UserSubscriptions
+        var activeRows = await _db.UserSubscriptions
             .Where(s => s.UserId == userId && s.Status == "Active")
             .OrderByDescending(s => s.StartDate)
-            .FirstOrDefaultAsync(cancellationToken);
+            .ToListAsync(cancellationToken);
+
+        UserSubscription? subscription = null;
+        var expiredAny = false;
+        foreach (var row in activeRows)
+        {
+            // Paid plans expire on EndDate and fall back to Free until the user pays again.
+            if (row.EndDate.HasValue && row.EndDate.Value <= now)
+            {
+                row.Status = "Expired";
+                row.CancelledAt ??= now;
+                row.CancellationReason ??= "Subscription period ended";
+                row.UpdatedAt = now;
+                expiredAny = true;
+                continue;
+            }
+
+            subscription ??= row;
+        }
+
+        if (expiredAny)
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+        }
 
         if (subscription != null)
         {
-            // Subscription ended; drop to default plan.
-            if (subscription.EndDate.HasValue && subscription.EndDate.Value <= now)
-            {
-                subscription.Status = "Expired";
-                subscription.CancelledAt ??= now;
-                subscription.CancellationReason ??= "Subscription period ended";
-                subscription.UpdatedAt = now;
-                await _db.SaveChangesAsync(cancellationToken);
-                subscription = null;
-            }
-            else
-            {
-                return subscription;
-            }
+            return subscription;
         }
 
         var defaultPlan = await _db.Plans
             .FirstOrDefaultAsync(p => p.IsDefault && p.Status == "Active", cancellationToken)
             ?? throw AppError.NotFound("No default plan is configured.");
 
+        // Prefer reactivating an existing Free/default row if one is still Active (shouldn't happen after expire loop).
         subscription = new UserSubscription
         {
             UserId = userId,
             PlanId = defaultPlan.PlanId,
             Status = "Active",
             StartDate = now,
+            // Free has no EndDate; credits renew via calendar UsagePeriod, not subscription expiry.
             EndDate = defaultPlan.ComputeSubscriptionEndDate(now),
-            AssignmentSource = "System",
+            AssignmentSource = expiredAny ? "SystemExpiry" : "System",
             CreatedAt = now,
             UpdatedAt = now
         };

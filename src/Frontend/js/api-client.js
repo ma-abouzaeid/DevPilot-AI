@@ -390,8 +390,51 @@
                 msg += " (Ref: " + apiResult.traceId + ")";
             }
             return msg;
+        },
+
+        /**
+         * Logged-in users should not land on Register/Login, and signup CTAs should open Dashboard.
+         * @param {string} [dashboardUrl]
+         */
+        applyAuthenticatedNavigation(dashboardUrl) {
+            const dest = dashboardUrl || "dashboard.html";
+            if (!this.isAuthenticated()) return false;
+
+            const page = ((window.location.pathname || "").split("/").pop() || "").toLowerCase();
+            if (page === "login.html" || page === "register.html") {
+                window.location.replace(dest);
+                return true;
+            }
+
+            document.querySelectorAll('a[href="register.html"], a[href="./register.html"]').forEach(function (anchor) {
+                anchor.setAttribute("href", dest);
+                const label = (anchor.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+                if (/^(get started|start free|join devpilot ai|create account)\b/.test(label)) {
+                    const icon = anchor.querySelector("i");
+                    anchor.textContent = "Dashboard";
+                    if (icon) {
+                        anchor.appendChild(document.createTextNode(" "));
+                        anchor.appendChild(icon);
+                    }
+                }
+            });
+            return false;
         }
     };
 
     window.DevPilotApi = DevPilotApi;
+
+    function runAuthenticatedNavigation() {
+        try {
+            DevPilotApi.applyAuthenticatedNavigation();
+        } catch (e) {
+            console.warn("Authenticated navigation guard failed:", e);
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", runAuthenticatedNavigation);
+    } else {
+        runAuthenticatedNavigation();
+    }
 })(window);

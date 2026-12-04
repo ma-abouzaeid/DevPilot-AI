@@ -3,6 +3,12 @@
 const API_URL = new URL("/api/Auth/register", API_BASE).href
 const VERIFY_PAGE = "verify-email.html"
 const LOGIN_PAGE = "login.html"
+const DASHBOARD_PAGE = "dashboard.html"
+
+// Already registered / signed in — never show the signup form again.
+if (window.DevPilotApi && typeof window.DevPilotApi.isAuthenticated === "function" && window.DevPilotApi.isAuthenticated()) {
+    window.location.replace(DASHBOARD_PAGE)
+}
 
 // error codes (check names with backend)
 const ERROR_CODES = {

@@ -1466,22 +1466,14 @@ public class AdminService : IAdminService
                 UpdatedAt = DateTime.UtcNow
             });
         }
-        else
+        else if (period.PlanId != plan.PlanId || period.CreditsAllocated != plan.CreditsPerPeriod)
         {
-            var isUpgrade = plan.CreditsPerPeriod > period.CreditsAllocated;
+            // Match PlanUsageService: plan change grants a fresh pool (no leftover carry-over).
             period.PlanId = plan.PlanId;
             period.CreditsAllocated = plan.CreditsPerPeriod;
-            if (isUpgrade)
-            {
-                period.CreditsUsed = 0;
-                period.CreditsRefunded = 0;
-                period.CreditsReserved = 0;
-            }
-            else if (period.CreditsUsed > period.CreditsAllocated)
-            {
-                period.CreditsUsed = period.CreditsAllocated;
-            }
-
+            period.CreditsUsed = 0;
+            period.CreditsRefunded = 0;
+            period.CreditsReserved = 0;
             period.UpdatedAt = DateTime.UtcNow;
         }
 

@@ -3,6 +3,11 @@ const API_URL = new URL("/api/Auth/login", API_BASE).href
 const DASHBOARD_PAGE = "dashboard.html"
 const VERIFY_PAGE = "verify-email.html"
 
+// Already signed in — skip the login form.
+if (window.DevPilotApi && typeof window.DevPilotApi.isAuthenticated === "function" && window.DevPilotApi.isAuthenticated()) {
+    window.location.replace(DASHBOARD_PAGE)
+}
+
 const ERROR_CODES = {
     invalidCredentials: "INVALID_CREDENTIALS",
     emailNotVerified: "EMAIL_NOT_VERIFIED"

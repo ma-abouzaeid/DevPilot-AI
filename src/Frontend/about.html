@@ -66,9 +66,8 @@
     <script src="js/animations.js"></script>
     <script>
         (function () {
-            if (window.DevPilotApi && window.DevPilotApi.isAuthenticated()) {
-                var mission = document.getElementById("about-mission");
-                if (mission) mission.classList.add("d-none");
+            if (window.DevPilotApi && typeof window.DevPilotApi.applyAuthenticatedNavigation === "function") {
+                window.DevPilotApi.applyAuthenticatedNavigation();
             }
         })();
     </script>
