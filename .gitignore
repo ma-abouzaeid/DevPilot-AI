@@ -27,10 +27,11 @@ secrets/
 *.db
 *.sqlite
 
-## IDE Files (.VS, Rider, VSCode)
+## IDE Files (.VS, Rider, VSCode, Cursor)
 .vs/
 .idea/
 .vscode/
+.cursor/
 *.suo
 *.user
 *.userprefs
@@ -39,7 +40,12 @@ secrets/
 ## Antigravity / Agent Scratch & Logs
 .system_generated/
 scratch/
+artifacts/
 *.log
+
+## Local publish / design scratch
+deployment/publish/
+**/color-palette.jpg
 
 ## OS Files
 Thumbs.db
