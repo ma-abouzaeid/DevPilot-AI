@@ -101,27 +101,71 @@ public class SupportTicketService : ISupportTicketService
     {
         var query = _db.SupportTickets.AsNoTracking().AsQueryable();
         if (!string.IsNullOrWhiteSpace(status) &&
+            !string.Equals(status.Trim(), "all", StringComparison.OrdinalIgnoreCase) &&
             Enum.TryParse<SupportTicketStatus>(status.Trim(), ignoreCase: true, out var parsed))
         {
             query = query.Where(t => t.Status == parsed);
         }
 
-        return await query
+        // Project without CreatedByUser navigation: soft-delete filter on Users would
+        // INNER JOIN away tickets whose creators were deleted.
+        var rows = await query
             .OrderByDescending(t => t.Status == SupportTicketStatus.Open)
             .ThenByDescending(t => t.CreatedAt)
-            .Select(t => new SupportTicketListItemDto(
+            .Select(t => new
+            {
                 t.SupportTicketId,
                 t.TicketCode,
                 t.Title,
-                t.Status.ToString(),
-                t.CreatedByUser.Name,
-                t.AssignedAdminUser != null ? t.AssignedAdminUser.Name : null,
+                Status = t.Status.ToString(),
+                t.CreatedByUserId,
+                t.AssignedAdminUserId,
                 t.CreatedAt,
                 t.AcceptedAt,
                 t.ResolvedAt,
-                t.Messages.Count
-            ))
+                MessageCount = t.Messages.Count
+            })
             .ToListAsync(cancellationToken);
+
+        if (rows.Count == 0)
+        {
+            return Array.Empty<SupportTicketListItemDto>();
+        }
+
+        var userIds = rows
+            .Select(r => r.CreatedByUserId)
+            .Concat(rows.Where(r => r.AssignedAdminUserId.HasValue).Select(r => r.AssignedAdminUserId!.Value))
+            .Distinct()
+            .ToList();
+
+        var names = await _db.Users.AsNoTracking()
+            .IgnoreQueryFilters()
+            .Where(u => userIds.Contains(u.UserId))
+            .Select(u => new { u.UserId, u.Name, u.IsDeleted })
+            .ToDictionaryAsync(u => u.UserId, cancellationToken);
+
+        string NameOf(int userId)
+        {
+            if (!names.TryGetValue(userId, out var user))
+            {
+                return "Unknown";
+            }
+
+            return user.IsDeleted ? user.Name + " (deleted)" : user.Name;
+        }
+
+        return rows.Select(r => new SupportTicketListItemDto(
+            r.SupportTicketId,
+            r.TicketCode,
+            r.Title,
+            r.Status,
+            NameOf(r.CreatedByUserId),
+            r.AssignedAdminUserId is int adminId ? NameOf(adminId) : null,
+            r.CreatedAt,
+            r.AcceptedAt,
+            r.ResolvedAt,
+            r.MessageCount
+        )).ToList();
     }
 
     public async Task<SupportTicketDetailsDto> GetAsync(

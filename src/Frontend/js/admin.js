@@ -1364,7 +1364,9 @@
             host.innerHTML = '<div class="empty-state">No tickets for this filter.</div>';
             return;
         }
-        host.innerHTML = items.map(function (t) {
+        host.innerHTML = '<div class="text-gray small mb-2">' + items.length +
+            (items.length === 1 ? " ticket" : " tickets") + "</div>" +
+            items.map(function (t) {
             var id = t.supportTicketId || t.SupportTicketId;
             return (
                 '<button type="button" class="support-ticket-item' + (Number(id) === Number(ticketsState.activeId) ? " is-active" : "") + '" data-id="' + id + '">' +
