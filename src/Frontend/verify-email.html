@@ -107,19 +107,15 @@
 
                             <div class="divider-text">Didn't receive the code?</div>
 
-                            <div class="row g-2">
-                                <div class="col-6">
-                                    <button type="button" class="btn-outline-card" id="resend-btn">
-                                        <i class="fa-solid fa-rotate-right"></i> <span id="resend-label">Resend Code</span>
-                                        <span class="resend-hint" id="resend-hint"></span>
-                                    </button>
-                                </div>
-                                <div class="col-6">
-                                    <a href="register.html" class="btn-outline-card"> 
-                                        <i class="fa-regular fa-envelope"></i> Change Email
-                                        <span class="resend-hint">Use a different email</span>
-                                    </a>
-                                </div>
+                            <div class="verify-actions">
+                                <button type="button" class="verify-action" id="resend-btn">
+                                    <span><i class="fa-solid fa-rotate-right"></i> <span id="resend-label">Resend Code</span></span>
+                                    <span class="resend-hint" id="resend-hint"></span>
+                                </button>
+                                <a href="register.html" class="verify-action">
+                                    <span><i class="fa-regular fa-envelope"></i> Change Email</span>
+                                    <span class="resend-hint">Use a different email</span>
+                                </a>
                             </div>
                             <p class="terms-text mt-3 mb-0">Can't find the email? Check your spam folder.</p>
                         </div>

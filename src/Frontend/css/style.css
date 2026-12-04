@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    DevPilot AI — Business Design System
    Direction: professional developer productivity platform
    (no purple/indigo neon AI clichés, no glow pills)
@@ -727,6 +727,149 @@ body.brand-busy-open { overflow: hidden; }
 .error-text { display: none; margin-top: 5px; color: var(--error); }
 .has-error .form-input { border-color: var(--error); }
 .has-error .error-text { display: block; }
+
+/* ---------- OTP / verify email ---------- */
+.otp-wrap {
+    margin-bottom: 12px;
+}
+
+.otp-group {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.otp-input {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-display, "Sora", sans-serif);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    color: var(--ink);
+    background: #FBFCFD;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    caret-color: var(--brand);
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.otp-input::-webkit-outer-spin-button,
+.otp-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.otp-wrap.has-error .otp-input {
+    border-color: var(--error);
+}
+
+.otp-wrap .error-text {
+    display: none;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.otp-wrap.has-error .error-text {
+    display: block;
+}
+
+.timer-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 0 18px;
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+.timer-text i {
+    font-size: 13px;
+}
+
+.divider-text {
+    margin: 18px 0 12px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-soft);
+}
+
+.verify-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 18px;
+}
+
+.verify-action {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--brand);
+    background: none;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.verify-action:hover:not(:disabled) {
+    color: var(--brand-hover);
+    text-decoration: underline;
+}
+
+.verify-action:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.verify-action .resend-hint,
+.resend-hint {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-soft);
+    text-decoration: none;
+}
+
+.verify-action:hover .resend-hint {
+    text-decoration: none;
+}
+
+.success-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 8px auto 12px;
+    font-size: 28px;
+    color: #fff;
+    background: var(--brand);
+    border-radius: 50%;
+}
 
 #turnstile-group {
     display: flex;

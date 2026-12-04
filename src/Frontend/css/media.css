@@ -342,6 +342,10 @@
         height: 52px;
         font-size: 20px;
     }
+
+    .verify-actions {
+        gap: 6px 14px;
+    }
 }
 
 /* ------------------------------------------------------------
@@ -376,5 +380,10 @@
         width: 36px;
         height: 46px;
         font-size: 18px;
+    }
+
+    .verify-actions {
+        flex-direction: column;
+        gap: 10px;
     }
 }
