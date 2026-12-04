@@ -1,0 +1,46 @@
+﻿![DevPilot AI](../assets/brand/logo.svg)
+
+| Meta | Value |
+|---|---|
+| **DEPI Track** | Full Stack .NET |
+| **Document** | Task Assignment & Roles |
+| **Version** | 1.0 |
+| **Date** | December 2026 |
+| **Prepared by** | [Member Name] |
+
+---
+
+# Task Assignment & Roles
+
+> Replace every `[Member Name]` before final submission.
+
+## 1. RACI overview
+
+| Work item | PM | Backend | Frontend | AI | QA |
+|---|---|---|---|---|---|
+| Product scope & milestones | A/R | C | C | C | I |
+| Domain & Application layer | C | A/R | I | C | C |
+| Infrastructure (EF, email, AI) | I | A/R | I | R | C |
+| Frontend UX pages | C | C | A/R | I | C |
+| Admin dashboard | C | C | A/R | C | R |
+| Telegram bot | C | R | I | C | C |
+| Testing & bug triage | C | C | C | I | A/R |
+| DEPI documentation | A | C | C | C | R |
+
+**R** = Responsible, **A** = Accountable, **C** = Consulted, **I** = Informed
+
+## 2. Role cards
+
+| Role | Name | Responsibilities |
+|---|---|---|
+| Project Manager | [Member Name] | Timeline, DEPI checklist, stakeholder sync |
+| Backend Lead | [Member Name] | Clean Architecture, APIs, security, migrations |
+| Frontend Lead | [Member Name] | UI pages, brand system, responsive behavior |
+| AI Engineer | [Member Name] | Provider routing, prompts, usage logging |
+| QA / Docs | [Member Name] | Test cases, bug log, manuals, DOCX/MD pack |
+
+## 3. Communication
+
+- Daily progress notes in team chat  
+- GitHub issues / PRs for code changes  
+- Shared Documentation folder as source of truth  
