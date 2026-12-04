@@ -375,6 +375,19 @@ public class AIGatewayService : IAIGateway
                 };
             }
 
+            // Telegram support: prefer NVIDIA / OpenRouter so Debug (Gemini) and Groq stay freer.
+            if (string.Equals(taskType, "TelegramSupport", StringComparison.OrdinalIgnoreCase))
+            {
+                return name switch
+                {
+                    "NVIDIA" => 0,
+                    "OpenRouter" => 1,
+                    "Groq" => 2,
+                    "Gemini" => 3,
+                    _ => 50 + p.Priority
+                };
+            }
+
             return name switch
             {
                 "Gemini" => 0,

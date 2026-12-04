@@ -9,6 +9,7 @@ public static class TelegramBotStates
     public const string EmailChangeAwaitOldOtp = "EmailChangeAwaitOldOtp";
     public const string EmailChangeAwaitNewEmail = "EmailChangeAwaitNewEmail";
     public const string EmailChangeAwaitNewOtp = "EmailChangeAwaitNewOtp";
+    public const string HelpAwaitQuestion = "HelpAwaitQuestion";
     public const string SupportAwaitTicketConfirm = "SupportAwaitTicketConfirm";
     public const string PaymentAwaitCode = "PaymentAwaitCode";
     public const string PaymentAwaitProof = "PaymentAwaitProof";

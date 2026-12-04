@@ -30,6 +30,8 @@ public static class CreditCosts
             "ChallengeGeneration" => ChallengeGeneration,
             "ChallengeEvaluation" => ChallengeEvaluation,
             "CodeReview" => CodeReview,
+            // Telegram support is free — kept here only so unknown lookups don't bill Debugging rates.
+            "TelegramSupport" => 0,
             _ => Debugging
         };
 }
