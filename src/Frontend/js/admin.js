@@ -1237,15 +1237,26 @@
         return { messageId: messageId, ticketId: ticketId, contentType: contentType, fileName: fileName };
     }
 
+    function isImageAttachment(contentType, fileName) {
+        var type = String(contentType || "").toLowerCase();
+        var name = String(fileName || "").toLowerCase();
+        if (type.indexOf("image/") === 0) return true;
+        return /\.(jpe?g|png|gif|webp|bmp)$/i.test(name);
+    }
+
     function renderAttachmentActions(meta) {
         if (!meta || !meta.messageId || !meta.ticketId) return "";
+        var canShow = isImageAttachment(meta.contentType, meta.fileName);
         return (
             '<div class="ticket-attachment-actions">' +
-            '<button type="button" class="btn btn-outline-card btn-sm" data-att-action="show" data-ticket="' + meta.ticketId +
-            '" data-message="' + meta.messageId + '" data-type="' + escapeHtml(meta.contentType) + '">Show</button>' +
-            '<button type="button" class="btn btn-outline-card btn-sm" data-att-action="download" data-ticket="' + meta.ticketId +
+            '<span class="ticket-att-name" title="' + escapeHtml(meta.fileName) + '">' + escapeHtml(meta.fileName) + "</span>" +
+            (canShow
+                ? '<button type="button" class="ticket-att-btn" data-att-action="show" data-ticket="' + meta.ticketId +
+                  '" data-message="' + meta.messageId + '" data-type="' + escapeHtml(meta.contentType) +
+                  '" data-name="' + escapeHtml(meta.fileName) + '">Show</button>'
+                : "") +
+            '<button type="button" class="ticket-att-btn" data-att-action="download" data-ticket="' + meta.ticketId +
             '" data-message="' + meta.messageId + '" data-name="' + escapeHtml(meta.fileName) + '">Download</button>' +
-            '<span class="text-gray small">' + escapeHtml(meta.fileName) + "</span>" +
             "</div>"
         );
     }
@@ -1260,29 +1271,77 @@
         if (token) headers.Authorization = window.DevPilotApi.formatBearer(token);
         var res = await fetch(url, { headers: headers });
         if (!res.ok) throw new Error("Could not load attachment (" + res.status + ").");
+        var headerType = res.headers.get("Content-Type") || "application/octet-stream";
+        var raw = await res.blob();
         return {
-            blob: await res.blob(),
-            contentType: res.headers.get("Content-Type") || "application/octet-stream",
+            blob: raw,
+            contentType: headerType.split(";")[0].trim(),
             fileName: (res.headers.get("Content-Disposition") || "").match(/filename=\"?([^\";]+)\"?/)?.[1]
         };
+    }
+
+    function ensureAttachmentPreviewModal() {
+        var modal = document.getElementById("ticket-att-preview-modal");
+        if (modal) return modal;
+        modal = document.createElement("div");
+        modal.id = "ticket-att-preview-modal";
+        modal.className = "ticket-att-preview-modal d-none";
+        modal.innerHTML =
+            '<div class="ticket-att-preview-backdrop" data-att-close="1"></div>' +
+            '<div class="ticket-att-preview-dialog" role="dialog" aria-modal="true">' +
+            '<div class="ticket-att-preview-head">' +
+            '<strong id="ticket-att-preview-title">Attachment</strong>' +
+            '<button type="button" class="ticket-att-btn" data-att-close="1">Close</button>' +
+            "</div>" +
+            '<div class="ticket-att-preview-body"><img id="ticket-att-preview-img" alt="Attachment preview"></div>' +
+            "</div>";
+        document.body.appendChild(modal);
+        modal.addEventListener("click", function (e) {
+            if (e.target && e.target.getAttribute("data-att-close")) {
+                var img = document.getElementById("ticket-att-preview-img");
+                if (img && img.src && img.src.indexOf("blob:") === 0) URL.revokeObjectURL(img.src);
+                if (img) img.removeAttribute("src");
+                modal.classList.add("d-none");
+            }
+        });
+        return modal;
     }
 
     async function openTicketAttachment(ticketId, messageId, opts) {
         opts = opts || {};
         var result = await fetchTicketAttachmentBlob(ticketId, messageId, !!opts.download);
-        var objectUrl = URL.createObjectURL(result.blob);
+        var fileName = opts.fileName || result.fileName || "attachment";
+        var typeHint = opts.contentType || result.contentType || "";
+        var typedBlob = result.blob;
+        if (isImageAttachment(typeHint, fileName) && (!typedBlob.type || typedBlob.type.indexOf("image/") !== 0)) {
+            typedBlob = new Blob([result.blob], { type: typeHint.indexOf("image/") === 0 ? typeHint : "image/jpeg" });
+        }
+        var objectUrl = URL.createObjectURL(typedBlob);
         if (opts.download) {
             var a = document.createElement("a");
             a.href = objectUrl;
-            a.download = opts.fileName || result.fileName || "attachment";
+            a.download = fileName;
             document.body.appendChild(a);
             a.click();
             a.remove();
             setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1500);
             return;
         }
-        window.open(objectUrl, "_blank", "noopener");
-        setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 60_000);
+
+        if (!isImageAttachment(typedBlob.type || typeHint, fileName)) {
+            URL.revokeObjectURL(objectUrl);
+            throw new Error("Preview is only available for images. Use Download.");
+        }
+
+        var modal = ensureAttachmentPreviewModal();
+        var title = document.getElementById("ticket-att-preview-title");
+        var img = document.getElementById("ticket-att-preview-img");
+        if (title) title.textContent = fileName;
+        if (img) {
+            if (img.src && img.src.indexOf("blob:") === 0) URL.revokeObjectURL(img.src);
+            img.src = objectUrl;
+        }
+        modal.classList.remove("d-none");
     }
 
     function bindAttachmentButtons(root) {
@@ -1296,7 +1355,8 @@
                 try {
                     await openTicketAttachment(ticketId, messageId, {
                         download: action === "download",
-                        fileName: btn.getAttribute("data-name") || "attachment"
+                        fileName: btn.getAttribute("data-name") || "attachment",
+                        contentType: btn.getAttribute("data-type") || ""
                     });
                 } catch (err) {
                     onError(err);

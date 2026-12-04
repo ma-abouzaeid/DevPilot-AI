@@ -521,11 +521,38 @@ public class SupportTicketService : ISupportTicketService
         }
 
         var bytes = await File.ReadAllBytesAsync(absolute, cancellationToken);
-        var contentType = string.IsNullOrWhiteSpace(message.AttachmentContentType)
-            ? "application/octet-stream"
-            : message.AttachmentContentType!;
-        var fileName = _attachments.InferFileName(message.AttachmentUrl, contentType);
+        var fileName = _attachments.InferFileName(message.AttachmentUrl, message.AttachmentContentType);
+        var contentType = SniffAttachmentContentType(bytes, message.AttachmentContentType, fileName);
         return (bytes, contentType, fileName);
+    }
+
+    private static string SniffAttachmentContentType(byte[] bytes, string? declared, string fileName)
+    {
+        if (bytes.Length >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF)
+            return "image/jpeg";
+        if (bytes.Length >= 8 && bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47)
+            return "image/png";
+        if (bytes.Length >= 6 && bytes[0] == 0x47 && bytes[1] == 0x49 && bytes[2] == 0x46)
+            return "image/gif";
+        if (bytes.Length >= 12 && bytes[0] == 0x52 && bytes[1] == 0x49 && bytes[2] == 0x46 && bytes[3] == 0x46 &&
+            bytes[8] == 0x57 && bytes[9] == 0x45 && bytes[10] == 0x42 && bytes[11] == 0x50)
+            return "image/webp";
+        if (bytes.Length >= 4 && bytes[0] == 0x25 && bytes[1] == 0x50 && bytes[2] == 0x44 && bytes[3] == 0x46)
+            return "application/pdf";
+
+        if (!string.IsNullOrWhiteSpace(declared) &&
+            !string.Equals(declared, "application/octet-stream", StringComparison.OrdinalIgnoreCase))
+        {
+            return declared!;
+        }
+
+        var lower = fileName.ToLowerInvariant();
+        if (lower.EndsWith(".jpg") || lower.EndsWith(".jpeg")) return "image/jpeg";
+        if (lower.EndsWith(".png")) return "image/png";
+        if (lower.EndsWith(".gif")) return "image/gif";
+        if (lower.EndsWith(".webp")) return "image/webp";
+        if (lower.EndsWith(".pdf")) return "application/pdf";
+        return string.IsNullOrWhiteSpace(declared) ? "application/octet-stream" : declared!;
     }
 
     public async Task<IReadOnlyList<AdminNotificationDto>> ListAdminNotificationsAsync(

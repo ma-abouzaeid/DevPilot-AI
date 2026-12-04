@@ -562,6 +562,18 @@ public class TelegramBotService : ITelegramBotService
         return trimmed.Length <= max ? trimmed : trimmed[..max];
     }
 
+    private static string InferMimeFromTelegramPath(string? filePath, string? originalFileName)
+    {
+        var name = (originalFileName ?? filePath ?? string.Empty).ToLowerInvariant();
+        if (name.EndsWith(".png")) return "image/png";
+        if (name.EndsWith(".webp")) return "image/webp";
+        if (name.EndsWith(".gif")) return "image/gif";
+        if (name.EndsWith(".pdf")) return "application/pdf";
+        if (name.EndsWith(".jpg") || name.EndsWith(".jpeg") || name.Contains("/photos/") || name.Contains("photo"))
+            return "image/jpeg";
+        return "application/octet-stream";
+    }
+
     #region Restore
 
     private async Task HandleRestoreEmailAsync(long chatId, TelegramConversation convo, string email, CancellationToken ct)
@@ -813,7 +825,7 @@ public class TelegramBotService : ITelegramBotService
 
         var contentType = contentTypeHint
             ?? file.MimeType
-            ?? "application/octet-stream";
+            ?? InferMimeFromTelegramPath(file.FilePath, originalFileName);
         var relPath = await _attachments.SaveAsync(file.Bytes, contentType, ct, originalFileName);
         var ticket = await _tickets.CreateAsync(userId, new CreateSupportTicketDto
         {
@@ -857,7 +869,8 @@ public class TelegramBotService : ITelegramBotService
             CreatedAt = DateTime.UtcNow
         });
         await _db.SaveChangesAsync(ct);
-        await ResetIdleAsync(chatId, convo, "🙏 Thanks! Your feedback was saved for the team.", ct);
+        await ResetIdleAsync(chatId, convo,
+            "🙏 Thanks! Your feedback was saved for the team.\n(Note: feedback is stored in Feedback records, not AI Usage.)", ct);
     }
 
     #endregion
