@@ -18,7 +18,12 @@ Clean Architecture .NET 9 solution with Domain, Application, Infrastructure, API
 
 ## Database
 
-SQL Server via EF Core. Core entities include User, Problem, KnowledgeArticle, Challenge, SupportTicket, AIProvider/AIModel/AIUsageEvent, Plans/Usage. Soft-delete filters apply to `ISoftDeletable` types.
+SQL Server via EF Core 9 (`DevPilotDbContext.cs` ? **44 tables** across 6 modules: Identity, AI Debugging & Similarity, Knowledge & Challenges, GitHub Reviews, AI Gateway & Billing/Paymob, and Support/Observability). Global `ISoftDeletable` query filters and `DeleteBehavior.NoAction` apply across the schema.
+
+![DevPilot AI Complete Database ERD](../assets/diagrams/DevPilot_AI_Database_ERD.png)
+
+- **Detailed Database Design:** [`04-System-Analysis-Design/04-Database-Design.md`](../04-System-Analysis-Design/04-Database-Design.md)
+- **Full 3-Sheet Vector ERD (PDF):** [`deliverables/DevPilot_AI_Database_ERD.pdf`](../deliverables/DevPilot_AI_Database_ERD.pdf)
 
 ## API
 

@@ -18,6 +18,7 @@
 
 <p>
   <a href="Documentation/deliverables/DevPilot_AI_Project_Documentation.pdf">Project Documentation (PDF)</a> &bull;
+  <a href="Documentation/deliverables/DevPilot_AI_Database_ERD.pdf">Database ERD (44 Tables PDF)</a> &bull;
   <a href="Documentation/deliverables/DevPilot_AI_API_Documentation.pdf">API Documentation (PDF)</a> &bull;
   <a href="Documentation/deliverables/API_DOCUMENTATION.md">API Reference (MD)</a> &bull;
   <a href="Documentation/deliverables/DevPilot_AI_Presentation.pptx">Presentation (PPTX)</a> &bull;
@@ -132,6 +133,16 @@ flowchart LR
   GW --> LLM
   EXT --> SVC
 ```
+
+---
+
+## Database Schema & Complete ERD (44 Tables)
+
+DevPilot AI uses **Microsoft SQL Server** with **EF Core 9 Code-First** (`DevPilotDbContext.cs` ? **44 tables** across 6 modules, global `ISoftDeletable` query filters, and `DeleteBehavior.NoAction` referential integrity):
+
+![DevPilot AI Complete Database ERD](Documentation/deliverables/DevPilot_AI_Database_ERD.png)
+
+> See the full 3-sheet full-column vector ERD in [`Documentation/deliverables/DevPilot_AI_Database_ERD.pdf`](Documentation/deliverables/DevPilot_AI_Database_ERD.pdf).
 
 ---
 
@@ -308,6 +319,7 @@ dotnet test
 | Deliverable | Path |
 |---|---|
 | **Project Documentation (PDF)** | [`Documentation/deliverables/DevPilot_AI_Project_Documentation.pdf`](Documentation/deliverables/DevPilot_AI_Project_Documentation.pdf) |
+| **Database ERD (44 Tables ? Vector PDF & PNG)** | [`Documentation/deliverables/DevPilot_AI_Database_ERD.pdf`](Documentation/deliverables/DevPilot_AI_Database_ERD.pdf) ? [`PNG`](Documentation/deliverables/DevPilot_AI_Database_ERD.png) |
 | **API Documentation (PDF)** | [`Documentation/deliverables/DevPilot_AI_API_Documentation.pdf`](Documentation/deliverables/DevPilot_AI_API_Documentation.pdf) |
 | **API Reference (Markdown)** | [`Documentation/deliverables/API_DOCUMENTATION.md`](Documentation/deliverables/API_DOCUMENTATION.md) |
 | **Presentation Deck (PowerPoint)** | [`Documentation/deliverables/DevPilot_AI_Presentation.pptx`](Documentation/deliverables/DevPilot_AI_Presentation.pptx) |

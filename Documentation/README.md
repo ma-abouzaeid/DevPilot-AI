@@ -47,6 +47,8 @@ This folder is the GitHub-ready documentation set mapped to **Project Documentat
 | Use Case Diagram & Descriptions | [04-System-Analysis-Design/02-Use-Case-Diagram.md](04-System-Analysis-Design/02-Use-Case-Diagram.md) |
 | Software Architecture | [04-System-Analysis-Design/03-Software-Architecture.md](04-System-Analysis-Design/03-Software-Architecture.md) |
 | Database Design & Data Modeling | [04-System-Analysis-Design/04-Database-Design.md](04-System-Analysis-Design/04-Database-Design.md) |
+| Database ERD (44 Tables ? 3-Sheet Vector PDF) | [deliverables/DevPilot_AI_Database_ERD.pdf](deliverables/DevPilot_AI_Database_ERD.pdf) |
+| Database ERD Poster (High-Res PNG) | [assets/diagrams/DevPilot_AI_Database_ERD.png](assets/diagrams/DevPilot_AI_Database_ERD.png) |
 | DFD / Sequence / Activity / State / Class | [04-System-Analysis-Design/05-Data-Flow-And-Behavior.md](04-System-Analysis-Design/05-Data-Flow-And-Behavior.md) |
 | UI/UX Design & Prototyping | [04-System-Analysis-Design/06-UI-UX-Design.md](04-System-Analysis-Design/06-UI-UX-Design.md) |
 | Deployment & Integration | [04-System-Analysis-Design/07-Deployment-And-Integration.md](04-System-Analysis-Design/07-Deployment-And-Integration.md) |
