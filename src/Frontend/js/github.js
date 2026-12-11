@@ -810,6 +810,20 @@
         setMode("review");
         refreshReviewGate();
     });
+    const btnCloseResult = document.getElementById("btn-close-result");
+    if (btnCloseResult) {
+        btnCloseResult.addEventListener("click", function () {
+            resultCard.classList.add("d-none");
+            if (resultBody) resultBody.innerHTML = "";
+            if (feedbackActions) feedbackActions.classList.add("d-none");
+            if (feedbackMessage) feedbackMessage.classList.add("d-none");
+            if (reviewsHistoryList) {
+                Array.prototype.forEach.call(reviewsHistoryList.querySelectorAll("[data-review-id].active"), function (el) {
+                    el.classList.remove("active");
+                });
+            }
+        });
+    }
     btnConnect.addEventListener("click", function () { connect().catch(function (err) { showAlert(err.message, "danger"); }); });
     btnDisconnect.addEventListener("click", function () {
         disconnect().catch(function (err) { showAlert(err.message, "danger"); });

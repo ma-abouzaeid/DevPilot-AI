@@ -10,7 +10,7 @@
 | **Document pack version** | 1.0 |
 | **Brand primary** | `#0F766E` |
 | **Brand ink** | `#0B1F33` |
-| **Team names** | Placeholders — fill `[Member Name]` before submission |
+| **Team members** | Mahmoud Ibrahem Ahmed Ibrahem · Mahmoud Ahmed Mahmoud Abd Elsamad · Fatma Hossam El sayed Mahmoud · Amr Hany Ehab Mohamed · Jana mohamed abdalaziz ghoname |
 
 This folder is the GitHub-ready documentation set mapped to **Project Documentation_Final.pdf**. Matching Word files live under [`docx/`](docx/).
 

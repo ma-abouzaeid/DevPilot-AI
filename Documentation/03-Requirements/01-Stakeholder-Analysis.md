@@ -6,7 +6,7 @@
 | **Document** | Stakeholder Analysis |
 | **Version** | 1.0 |
 | **Date** | December 2026 |
-| **Prepared by** | [Member Name] |
+| **Prepared by** | DevPilot AI Team |
 
 ---
 
@@ -43,6 +43,6 @@ flowchart TB
 | Software developer | High | High | Debug, articles, challenges, account |
 | Platform admin | High | High | Users, AI usage, tickets, plans |
 | DEPI supervisors | High | High | Docs, demo, quality |
-| Team members `[Member Name]` | High | High | Clear tasks, working repo |
+| Project Team (DevPilot AI) | High | High | Clear tasks, working repo |
 | LLM vendors | Medium | Medium | Valid keys, fair use |
 | Hosting provider | Medium | High | Stable deploy config |

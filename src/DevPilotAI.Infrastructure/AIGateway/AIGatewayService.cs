@@ -391,13 +391,13 @@ public class AIGatewayService : IAIGateway
                 };
             }
 
-            // Telegram support: prefer NVIDIA / OpenRouter so Debug (Gemini) and Groq stay freer.
+            // Telegram support: OpenRouter first (easy to verify), then NVIDIA; keep Gemini/Groq last.
             if (string.Equals(taskType, "TelegramSupport", StringComparison.OrdinalIgnoreCase))
             {
                 return name switch
                 {
-                    "NVIDIA" => 0,
-                    "OpenRouter" => 1,
+                    "OpenRouter" => 0,
+                    "NVIDIA" => 1,
                     "Groq" => 2,
                     "Gemini" => 3,
                     _ => 50 + p.Priority
@@ -534,10 +534,12 @@ public class AIGatewayService : IAIGateway
                 new { role = "user", content = request.UserPrompt }
             },
             ["temperature"] = request.Temperature,
-            ["max_tokens"] = request.MaxTokens
+            ["max_tokens"] = request.MaxTokens,
+            ["stream"] = false
         };
 
-        if (!string.Equals(provider.Name, "NVIDIA", StringComparison.OrdinalIgnoreCase))
+        // NVIDIA chat models often reject response_format; OpenRouter free router may too.
+        if (string.Equals(provider.Name, "Groq", StringComparison.OrdinalIgnoreCase))
         {
             payload["response_format"] = new { type = "json_object" };
         }

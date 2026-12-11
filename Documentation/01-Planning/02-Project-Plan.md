@@ -6,7 +6,7 @@
 | **Document** | Project Plan |
 | **Version** | 1.0 |
 | **Date** | December 2026 |
-| **Prepared by** | [Member Name] |
+| **Prepared by** | DevPilot AI Team |
 
 ---
 
@@ -59,15 +59,21 @@ gantt
 | M5 | Platform complete | Challenges, GitHub, admin, Telegram, payments |
 | M6 | DEPI submission | Docs MD+DOCX, tests, presentation, infographic |
 
-## 4. Resource allocation (placeholders)
+## 4. Project Team & Workstreams
+
+- Mahmoud Ibrahem Ahmed Ibrahem
+- Mahmoud Ahmed Mahmoud Abd Elsamad
+- Fatma Hossam El sayed Mahmoud
+- Amr Hany Ehab Mohamed
+- Jana mohamed abdalaziz ghoname
 
 | Workstream | Owner | Effort focus |
 |---|---|---|
-| Backend / Clean Architecture | [Member Name] | API, EF Core, AI gateway |
-| Frontend | [Member Name] | HTML/CSS/JS pages |
-| AI providers & prompts | [Member Name] | Gemini/Groq/NVIDIA/OpenRouter |
-| DevOps / hosting | [Member Name] | MonsterASP, env, DNS |
-| QA & documentation | [Member Name] | Test plan, DEPI docs |
+| Backend / Clean Architecture | DevPilot AI Team | API, EF Core, AI gateway |
+| Frontend | DevPilot AI Team | HTML/CSS/JS pages |
+| AI providers & prompts | DevPilot AI Team | Gemini/Groq/NVIDIA/OpenRouter |
+| DevOps / hosting | DevPilot AI Team | MonsterASP, env, DNS |
+| QA & documentation | DevPilot AI Team | Test plan, DEPI docs |
 
 ## 5. Dependencies
 

@@ -8,7 +8,7 @@
 | **Document** | Project Proposal |
 | **Version** | 1.0 |
 | **Date** | December 2026 |
-| **Prepared by** | [Member Name] |
+| **Prepared by** | DevPilot AI Team |
 
 ---
 
@@ -78,12 +78,10 @@ flowchart LR
 - Documentation pack complete for DEPI submission  
 - Measurable KPIs (see KPIs document)  
 
-## 8. Team (placeholders)
+## 8. Project Team
 
-| Role | Name |
-|---|---|
-| Project Manager | [Member Name] |
-| Backend / API Lead | [Member Name] |
-| Frontend Lead | [Member Name] |
-| AI Integration | [Member Name] |
-| QA / Docs | [Member Name] |
+- Mahmoud Ibrahem Ahmed Ibrahem
+- Mahmoud Ahmed Mahmoud Abd Elsamad
+- Fatma Hossam El sayed Mahmoud
+- Amr Hany Ehab Mohamed
+- Jana mohamed abdalaziz ghoname

@@ -6,13 +6,19 @@
 | **Document** | Task Assignment & Roles |
 | **Version** | 1.0 |
 | **Date** | December 2026 |
-| **Prepared by** | [Member Name] |
+| **Prepared by** | DevPilot AI Team |
 
 ---
 
 # Task Assignment & Roles
 
-> Replace every `[Member Name]` before final submission.
+## Project Team
+
+- Mahmoud Ibrahem Ahmed Ibrahem
+- Mahmoud Ahmed Mahmoud Abd Elsamad
+- Fatma Hossam El sayed Mahmoud
+- Amr Hany Ehab Mohamed
+- Jana mohamed abdalaziz ghoname
 
 ## 1. RACI overview
 
@@ -33,11 +39,11 @@
 
 | Role | Name | Responsibilities |
 |---|---|---|
-| Project Manager | [Member Name] | Timeline, DEPI checklist, stakeholder sync |
-| Backend Lead | [Member Name] | Clean Architecture, APIs, security, migrations |
-| Frontend Lead | [Member Name] | UI pages, brand system, responsive behavior |
-| AI Engineer | [Member Name] | Provider routing, prompts, usage logging |
-| QA / Docs | [Member Name] | Test cases, bug log, manuals, DOCX/MD pack |
+| Project Manager | Shared Team Effort | Timeline, DEPI checklist, stakeholder sync |
+| Backend Lead | Shared Team Effort | Clean Architecture, APIs, security, migrations |
+| Frontend Lead | Shared Team Effort | UI pages, brand system, responsive behavior |
+| AI Engineer | Shared Team Effort | Provider routing, prompts, usage logging |
+| QA / Docs | Shared Team Effort | Test cases, bug log, manuals, DOCX/MD pack |
 
 ## 3. Communication
 

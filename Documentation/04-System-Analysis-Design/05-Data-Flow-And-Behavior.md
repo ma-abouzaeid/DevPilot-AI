@@ -6,7 +6,7 @@
 | **Document** | Data Flow & System Behavior |
 | **Version** | 1.0 |
 | **Date** | December 2026 |
-| **Prepared by** | [Member Name] |
+| **Prepared by** | DevPilot AI Team |
 
 ---
 

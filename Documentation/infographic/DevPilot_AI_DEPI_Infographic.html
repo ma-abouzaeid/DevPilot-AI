@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=2560, initial-scale=1.0" />
+<title>DevPilot AI — DEPI Full Stack .NET Roadmap Infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue-950: #0A192F;
+    --blue-900: #11264D;
+    --blue-800: #1E3A8A;
+    --blue-600: #2563EB;
+    --blue-100: #DBEAFE;
+    --blue-50:  #EFF6FF;
+
+    --purple-700: #6D28D9;
+    --purple-600: #7C3AED;
+    --purple-100: #EDE9FE;
+    --purple-50:  #F5F3FF;
+
+    --cyan-700: #0E7490;
+    --cyan-600: #0891B2;
+    --cyan-500: #06B6D4;
+    --cyan-100: #CFFAFE;
+    --cyan-50:  #ECFEFF;
+
+    --orange-600: #EA580C;
+    --orange-500: #F97316;
+    --orange-100: #FFEDD5;
+    --orange-50:  #FFF7ED;
+
+    --green-700: #047857;
+    --green-600: #059669;
+    --green-500: #10B981;
+    --green-100: #D1FAE5;
+    --green-50:  #ECFDF5;
+
+    --slate-950: #0B1324;
+    --slate-900: #0F172A;
+    --slate-800: #1E293B;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-300: #CBD5E1;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --slate-50:  #F8FAFC;
+    --white:     #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 2560px;
+    height: 1440px;
+    overflow: hidden;
+    background: var(--slate-50);
+    font-family: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .slide {
+    position: relative;
+    width: 2560px;
+    height: 1440px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+      radial-gradient(960px 540px at 8% 18%, rgba(37, 99, 235, 0.07), transparent 65%),
+      radial-gradient(900px 540px at 92% 22%, rgba(124, 58, 237, 0.07), transparent 65%),
+      radial-gradient(960px 560px at 52% 85%, rgba(6, 182, 212, 0.065), transparent 65%),
+      linear-gradient(180deg, #F8FAFC 0%, #EFF4FA 100%);
+  }
+
+  /* Subtle architectural dot grid */
+  .slide::before {
+    content: "";
+    position: absolute;
+    inset: 116px 0 88px 0;
+    background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1.25px, transparent 1.25px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* =========================================================
+     HEADER — 116px (~8.05% of 1440px)
+     ========================================================= */
+  .header {
+    position: relative;
+    z-index: 2;
+    height: 116px;
+    flex-shrink: 0;
+    background: linear-gradient(100deg, #071326 0%, #0E244B 46%, #1A3576 80%, #242E7B 100%);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 8px 28px rgba(10, 25, 47, 0.2);
+  }
+
+  .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #06B6D4 0%, #2563EB 32%, #7C3AED 68%, #F97316 100%);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  /* DEPI Wordmark */
+  .depi-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .depi-mark {
+    height: 78px;
+    padding: 6px 11px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.65);
+  }
+
+  .depi-mark img {
+    height: 66px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .depi-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .depi-acronym {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+
+  .depi-subtitle {
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    color: rgba(226, 232, 240, 0.86);
+  }
+
+  .header-divider {
+    width: 1.5px;
+    height: 52px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.3), transparent);
+  }
+
+  .track-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  .track-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #67E8F9;
+  }
+
+  .track-value {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.2px;
+  }
+
+  /* Project Identity (Right Side of Header) */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .project-summary-block {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .project-kicker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #93C5FD;
+  }
+
+  .project-tagline {
+    font-size: 17px;
+    font-weight: 500;
+    color: rgba(241, 245, 249, 0.94);
+    letter-spacing: -0.1px;
+  }
+
+  .project-logo-pill {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 10px 22px 10px 15px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+
+  .project-name {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 33px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+
+  .project-name span {
+    background: linear-gradient(135deg, #22D3EE 0%, #60A5FA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* =========================================================
+     MAIN CANVAS BODY
+     ========================================================= */
+  .body {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 22px 36px 20px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Glassmorphic Card Base */
+  .panel {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(203, 213, 225, 0.88);
+    border-radius: 20px;
+    box-shadow:
+      0 10px 28px -8px rgba(15, 23, 42, 0.08),
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    position: relative;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .panel-title-group {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .panel-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .panel-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 18.5px;
+    font-weight: 800;
+    letter-spacing: -0.25px;
+    color: var(--slate-900);
+  }
+
+  .panel-subtitle {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* =========================================================
+     BAND 1 — HORIZONTAL EXECUTIVE ROADMAP (LEFT → RIGHT)
+     ========================================================= */
+  .roadmap-band {
+    height: 288px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .stage-card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(203, 213, 225, 0.9);
+    border-radius: 20px;
+    padding: 20px 22px 16px 22px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 12px 26px -10px rgba(15, 23, 42, 0.09),
+      0 2px 5px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+
+  .stage-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+  }
+
+  .stage-blue::before   { background: linear-gradient(90deg, #1E3A8A, #2563EB); }
+  .stage-orange::before { background: linear-gradient(90deg, #EA580C, #FB923C); }
+  .stage-cyan::before   { background: linear-gradient(90deg, #0E7490, #06B6D4); }
+  .stage-purple::before { background: linear-gradient(90deg, #6D28D9, #8B5CF6); }
+  .stage-green::before  { background: linear-gradient(90deg, #047857, #10B981); }
+
+  .stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .stage-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.16);
+  }
+
+  .stage-blue   .stage-icon-wrap { background: linear-gradient(135deg, #1E3A8A, #2563EB); color: #fff; }
+  .stage-orange .stage-icon-wrap { background: linear-gradient(135deg, #EA580C, #F97316); color: #fff; }
+  .stage-cyan   .stage-icon-wrap { background: linear-gradient(135deg, #0E7490, #06B6D4); color: #fff; }
+  .stage-purple .stage-icon-wrap { background: linear-gradient(135deg, #6D28D9, #7C3AED); color: #fff; }
+  .stage-green  .stage-icon-wrap { background: linear-gradient(135deg, #047857, #10B981); color: #fff; }
+
+  .stage-step-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+
+  .stage-blue   .stage-step-pill { background: var(--blue-50);   color: var(--blue-800);   border: 1px solid var(--blue-100); }
+  .stage-orange .stage-step-pill { background: var(--orange-50); color: var(--orange-600); border: 1px solid var(--orange-100); }
+  .stage-cyan   .stage-step-pill { background: var(--cyan-50);   color: var(--cyan-700);   border: 1px solid var(--cyan-100); }
+  .stage-purple .stage-step-pill { background: var(--purple-50); color: var(--purple-700); border: 1px solid var(--purple-100); }
+  .stage-green  .stage-step-pill { background: var(--green-50);  color: var(--green-700);  border: 1px solid var(--green-100); }
+
+  .stage-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 21.5px;
+    font-weight: 800;
+    letter-spacing: -0.35px;
+    color: var(--slate-900);
+    margin-bottom: 11px;
+  }
+
+  .stage-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .stage-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.8px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--slate-700);
+    white-space: nowrap;
+  }
+
+  .stage-list li strong {
+    color: var(--slate-900);
+    font-weight: 700;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .stage-blue   .dot { background: var(--blue-600); }
+  .stage-orange .dot { background: var(--orange-500); }
+  .stage-cyan   .dot { background: var(--cyan-500); }
+  .stage-purple .dot { background: var(--purple-600); }
+  .stage-green  .dot { background: var(--green-500); }
+
+  .stage-footer-chip {
+    margin-top: 12px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--slate-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.2px;
+    font-weight: 700;
+    color: var(--slate-500);
+  }
+
+  .stage-connector {
+    width: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* =========================================================
+     BAND 2 — SYSTEM ARCHITECTURE (LEFT) + AI MODULES (RIGHT)
+     ========================================================= */
+  .middle-band {
+    height: 510px;
+    display: grid;
+    grid-template-columns: 1.36fr 1fr;
+    gap: 20px;
+  }
+
+  .arch-panel {
+    padding: 20px 24px 18px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .arch-flow {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .arch-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .arch-col-sm { width: 224px; flex-shrink: 0; }
+  .arch-col-md { width: 248px; flex-shrink: 0; }
+  .arch-col-lg { flex: 1; }
+
+  .arch-arrow {
+    width: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arch-node {
+    flex: 1;
+    border-radius: 15px;
+    padding: 15px 16px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--slate-200);
+    box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+  }
+
+  .arch-node-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .arch-node-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .arch-node-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--slate-900);
+    line-height: 1.15;
+  }
+
+  .arch-node-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.2px;
+    font-weight: 600;
+    color: var(--slate-500);
+    margin-top: 1px;
+  }
+
+  .arch-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .arch-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3.5px 9px;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: var(--slate-700);
+    border: 1px solid rgba(203, 213, 225, 0.85);
+  }
+
+  .node-blue   { border-color: #BFDBFE; background: linear-gradient(180deg, #FFFFFF 0%, #F3F8FF 100%); }
+  .node-cyan   { border-color: #A5F3FC; background: linear-gradient(180deg, #FFFFFF 0%, #EEFCFF 100%); }
+  .node-purple { border-color: #DDD6FE; background: linear-gradient(180deg, #FFFFFF 0%, #F8F4FF 100%); }
+  .node-green  { border-color: #A7F3D0; background: linear-gradient(180deg, #FFFFFF 0%, #EEFCF6 100%); }
+  .node-orange { border-color: #FED7AA; background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F0 100%); }
+
+  .node-blue   .arch-node-icon { background: var(--blue-100);   color: var(--blue-800); }
+  .node-cyan   .arch-node-icon { background: var(--cyan-100);   color: var(--cyan-700); }
+  .node-purple .arch-node-icon { background: var(--purple-100); color: var(--purple-700); }
+  .node-green  .arch-node-icon { background: var(--green-100);  color: var(--green-700); }
+  .node-orange .arch-node-icon { background: var(--orange-100); color: var(--orange-600); }
+
+  /* Closed Learning Loop Strip at Bottom of Architecture Panel */
+  .loop-strip {
+    margin-top: 14px;
+    padding: 11px 16px;
+    border-radius: 13px;
+    background: linear-gradient(90deg, rgba(30, 58, 138, 0.065) 0%, rgba(124, 58, 237, 0.065) 50%, rgba(6, 182, 212, 0.085) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .loop-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--blue-800);
+    white-space: nowrap;
+  }
+
+  .loop-steps {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .loop-pill {
+    font-size: 12.6px;
+    font-weight: 700;
+    padding: 5.5px 12px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--slate-800);
+    border: 1px solid var(--slate-200);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+    white-space: nowrap;
+  }
+
+  .loop-pill.accent {
+    background: linear-gradient(135deg, #1E3A8A, #2563EB);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+
+  .loop-pill.success {
+    background: linear-gradient(135deg, #047857, #10B981);
+    color: #FFFFFF;
+    border-color: transparent;
+  }
+
+  /* AI Components Panel (Right) */
+  .ai-panel {
+    padding: 20px 24px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(460px 260px at 90% 10%, rgba(124, 58, 237, 0.085), transparent 65%),
+      radial-gradient(420px 240px at 10% 95%, rgba(6, 182, 212, 0.085), transparent 65%),
+      rgba(255, 255, 255, 0.92);
+  }
+
+  .ai-hub-banner {
+    border-radius: 15px;
+    padding: 13px 18px;
+    background: linear-gradient(110deg, #1E1B4B 0%, #3B1E8A 54%, #0E7490 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 10px 24px -8px rgba(109, 40, 217, 0.42);
+  }
+
+  .ai-hub-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .ai-hub-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-hub-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+
+  .ai-hub-sub {
+    font-size: 12.8px;
+    color: rgba(224, 231, 255, 0.92);
+    margin-top: 2px;
+  }
+
+  .ai-hub-badges {
+    display: flex;
+    gap: 6px;
+  }
+
+  .ai-mini-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.2px;
+    font-weight: 700;
+    padding: 4.5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: #E0F2FE;
+    white-space: nowrap;
+  }
+
+  .ai-connectors {
+    height: 20px;
+    width: 100%;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .ai-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 11px;
+    flex: 1;
+  }
+
+  .ai-module {
+    background: #FFFFFF;
+    border: 1.5px solid var(--slate-200);
+    border-radius: 14px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 5px 14px -6px rgba(15, 23, 42, 0.07);
+  }
+
+  .ai-mod-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ai-mod-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ai-mod-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--slate-900);
+    line-height: 1.15;
+  }
+
+  .ai-mod-desc {
+    font-size: 12.8px;
+    font-weight: 500;
+    color: var(--slate-600);
+    line-height: 1.35;
+  }
+
+  .ai-providers-bar {
+    padding: 10px 15px;
+    border-radius: 13px;
+    background: linear-gradient(90deg, rgba(109, 40, 217, 0.06), rgba(6, 182, 212, 0.07));
+    border: 1px solid #DDD6FE;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .ai-prov-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--purple-700);
+    white-space: nowrap;
+  }
+
+  .ai-prov-list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .prov-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5.5px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: #FFFFFF;
+    color: var(--slate-900);
+    border: 1.5px solid #DDD6FE;
+    box-shadow: 0 2px 6px rgba(109, 40, 217, 0.09);
+  }
+
+  .prov-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* =========================================================
+     BAND 3 — DEVELOPMENT TIMELINE (LEFT) + TECH STACK (RIGHT)
+     ========================================================= */
+  .bottom-band {
+    flex: 1;
+    min-height: 336px;
+    display: grid;
+    grid-template-columns: 1.06fr 1fr;
+    gap: 20px;
+  }
+
+  .timeline-panel {
+    padding: 20px 24px 18px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .timeline-grid {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+
+  /* Rail positioned dead-center through the 46px circular nodes (top: 20.5px) */
+  .timeline-rail {
+    position: absolute;
+    top: 20.5px;
+    left: 8%;
+    right: 8%;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 22%, #7C3AED 45%, #06B6D4 68%, #F97316 84%, #10B981 100%);
+    z-index: 0;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  }
+
+  .phase-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .phase-node {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 16.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    margin-bottom: 12px;
+  }
+
+  .phase-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3.5px 9px;
+    border-radius: 999px;
+    background: var(--slate-100);
+    color: var(--slate-700);
+    border: 1px solid var(--slate-200);
+    margin-bottom: 10px;
+    white-space: nowrap;
+  }
+
+  .phase-card {
+    width: 100%;
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid var(--slate-200);
+    border-radius: 14px;
+    padding: 13px 10px;
+    box-shadow: 0 5px 14px -5px rgba(15, 23, 42, 0.07);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .phase-name {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--slate-900);
+    line-height: 1.15;
+  }
+
+  .phase-keys {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--slate-600);
+    line-height: 1.42;
+  }
+
+  /* Tech Stack Panel (Right) */
+  .stack-panel {
+    padding: 20px 24px 18px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stack-rows {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9px;
+  }
+
+  .stack-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 14px;
+    border-radius: 13px;
+    background: rgba(248, 250, 252, 0.9);
+    border: 1px solid var(--slate-200);
+  }
+
+  .stack-cat {
+    width: 158px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  .stack-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8.5px;
+    flex: 1;
+  }
+
+  .tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6.5px;
+    padding: 6.5px 13.5px;
+    border-radius: 9px;
+    font-size: 13.8px;
+    font-weight: 700;
+    background: #FFFFFF;
+    color: var(--slate-800);
+    border: 1px solid var(--slate-200);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.045);
+    white-space: nowrap;
+  }
+
+  .tb-blue   { border-color: #BFDBFE; color: #1E3A8A; background: #F7FAFF; }
+  .tb-cyan   { border-color: #A5F3FC; color: #0E7490; background: #F3FDFF; }
+  .tb-purple { border-color: #DDD6FE; color: #5B21B6; background: #FAF6FF; }
+  .tb-orange { border-color: #FED7AA; color: #C2410C; background: #FFFBF4; }
+  .tb-green  { border-color: #A7F3D0; color: #047857; background: #F3FDF8; }
+
+  .tb-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+  }
+
+  /* =========================================================
+     FOOTER — PROJECT OUTCOMES (88px)
+     ========================================================= */
+  .outcomes-bar {
+    position: relative;
+    z-index: 2;
+    height: 88px;
+    flex-shrink: 0;
+    background: linear-gradient(90deg, #09172F 0%, #10254A 50%, #0C2D45 100%);
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border-top: 2px solid rgba(16, 185, 129, 0.6);
+  }
+
+  .outcomes-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding-right: 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .outcomes-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #059669, #10B981);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.42);
+  }
+
+  .outcomes-label {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 17.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    line-height: 1.1;
+  }
+
+  .outcomes-sub {
+    font-size: 11.8px;
+    font-weight: 600;
+    color: #6EE7B7;
+    letter-spacing: 0.4px;
+  }
+
+  .outcomes-chips {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex: 1;
+  }
+
+  .outcome-chip {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.085);
+    border: 1px solid rgba(110, 231, 183, 0.3);
+    color: #F8FAFC;
+    font-size: 14.2px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .check-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.24);
+    border: 1.5px solid #34D399;
+    color: #6EE7B7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <!-- =========================================================
+       HEADER — DEPI BRANDING (~8% HEIGHT) + PROJECT IDENTITY
+       ========================================================= -->
+  <header class="header">
+    <div class="header-left">
+      <div class="depi-brand">
+        <div class="depi-mark">
+          <img src="../assets/brand/depi-logo.png" alt="DEPI — Digital Egypt Pioneers Initiative" />
+        </div>
+        <div class="depi-text">
+          <div class="depi-acronym">DEPI</div>
+          <div class="depi-subtitle">Digital Egypt Pioneers Initiative</div>
+        </div>
+      </div>
+
+      <div class="header-divider"></div>
+
+      <div class="track-pill">
+        <span class="track-label">Track:</span>
+        <span class="track-value">Full Stack .NET</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="project-summary-block">
+        <div class="project-kicker">
+          <span>Project Roadmap &amp; Architecture</span>
+          <span>&bull;</span>
+          <span>December 2026</span>
+        </div>
+        <div class="project-tagline">AI-Powered Developer Platform for Explainable Debugging, Reusable Knowledge &amp; Practice</div>
+      </div>
+
+      <div class="project-logo-pill">
+        <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="dpHex" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="50%" stop-color="#06B6D4"/>
+              <stop offset="100%" stop-color="#2563EB"/>
+            </linearGradient>
+            <linearGradient id="dpPlay" x1="20" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E0F2FE"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#dpHex)" d="M32 3.2 55.2 16.6v30.8L32 60.8 8.8 47.4V16.6L32 3.2z"/>
+          <path fill="#0A192F" fill-opacity=".3" d="M32 32 55.2 16.6v30.8L32 60.8V32z"/>
+          <path fill="#BAE6FD" fill-opacity=".24" d="M32 3.2 55.2 16.6 32 32 8.8 16.6 32 3.2z"/>
+          <path fill="#0A192F" fill-opacity=".2" d="M32 13.5 46.6 22v20L32 50.5 17.4 42V22L32 13.5z"/>
+          <path fill="#FFFFFF" d="M27.6 22.8v18.4L45.2 32 27.6 22.8z"/>
+          <path fill="url(#dpPlay)" fill-opacity=".65" d="M27.6 22.8 45.2 32 27.6 41.2v-4.2L37.4 32 27.6 27V22.8z"/>
+        </svg>
+        <div class="project-name">DevPilot <span>AI</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN SLIDE CONTENT
+       ========================================================= -->
+  <main class="body">
+
+    <!-- BAND 1: LEFT → RIGHT EXECUTIVE ROADMAP -->
+    <section class="roadmap-band">
+
+      <!-- STAGE 1: OVERVIEW -->
+      <article class="stage-card stage-blue">
+        <div class="stage-top">
+          <div class="stage-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+          </div>
+          <span class="stage-step-pill">01 &middot; OVERVIEW</span>
+        </div>
+        <h2 class="stage-title">Project Overview</h2>
+        <ul class="stage-list">
+          <li><span class="dot"></span><span><strong>Web Platform:</strong> Explainable AI debugging hub</span></li>
+          <li><span class="dot"></span><span><strong>Target Users:</strong> Software Developers &amp; Admins</span></li>
+          <li><span class="dot"></span><span><strong>Core Goal:</strong> Learn <em>why</em> fixes work, not copy</span></li>
+          <li><span class="dot"></span><span><strong>Quality KPI:</strong> &ge;90% structured AI debug output</span></li>
+        </ul>
+        <div class="stage-footer-chip">
+          <span>Closed Learning Platform</span>
+          <span>.NET 9 Full Stack</span>
+        </div>
+      </article>
+
+      <div class="stage-connector">
+        <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+          <path d="M2 12H22" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M17 6L24 12L17 18" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- STAGE 2: BUSINESS PROBLEM -->
+      <article class="stage-card stage-orange">
+        <div class="stage-top">
+          <div class="stage-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+          </div>
+          <span class="stage-step-pill">02 &middot; PROBLEM</span>
+        </div>
+        <h2 class="stage-title">Business Problem</h2>
+        <ul class="stage-list">
+          <li><span class="dot"></span><span><strong>Shallow Fixes:</strong> Generic AI chats skip root cause</span></li>
+          <li><span class="dot"></span><span><strong>Zero Reuse:</strong> Similar bugs solved repeatedly</span></li>
+          <li><span class="dot"></span><span><strong>Lost Knowledge:</strong> Fixes rarely shared with teams</span></li>
+          <li><span class="dot"></span><span><strong>Token Waste:</strong> Repeated prompts drain quotas</span></li>
+        </ul>
+        <div class="stage-footer-chip">
+          <span>Generic AI Chat Gap</span>
+          <span>No Practice Loop</span>
+        </div>
+      </article>
+
+      <div class="stage-connector">
+        <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+          <path d="M2 12H22" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M17 6L24 12L17 18" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- STAGE 3: PROPOSED SOLUTION -->
+      <article class="stage-card stage-cyan">
+        <div class="stage-top">
+          <div class="stage-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+            </svg>
+          </div>
+          <span class="stage-step-pill">03 &middot; SOLUTION</span>
+        </div>
+        <h2 class="stage-title">Proposed Solution</h2>
+        <ul class="stage-list">
+          <li><span class="dot"></span><span><strong>Guided Debug:</strong> Root cause, steps &amp; code patch</span></li>
+          <li><span class="dot"></span><span><strong>Similarity Reuse:</strong> Match prior solved problems</span></li>
+          <li><span class="dot"></span><span><strong>Knowledge Loop:</strong> Solved bugs &rarr; docs &amp; drills</span></li>
+          <li><span class="dot"></span><span><strong>AI Failover:</strong> Multi-provider free-tier gateway</span></li>
+        </ul>
+        <div class="stage-footer-chip">
+          <span>Debug &rarr; Article &rarr; Practice</span>
+          <span>Auto Failover</span>
+        </div>
+      </article>
+
+      <div class="stage-connector">
+        <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+          <path d="M2 12H22" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M17 6L24 12L17 18" stroke="#0891B2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- STAGE 4: CORE FEATURES -->
+      <article class="stage-card stage-purple">
+        <div class="stage-top">
+          <div class="stage-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <span class="stage-step-pill">04 &middot; FEATURES</span>
+        </div>
+        <h2 class="stage-title">Core Features</h2>
+        <ul class="stage-list">
+          <li><span class="dot"></span><span><strong>Secure Auth:</strong> Email OTP, JWT refresh, Turnstile</span></li>
+          <li><span class="dot"></span><span><strong>Learn &amp; Rank:</strong> Articles, AI scoring, leaderboard</span></li>
+          <li><span class="dot"></span><span><strong>GitHub &amp; Plans:</strong> Repo review, credits, Paymob</span></li>
+          <li><span class="dot"></span><span><strong>Ops &amp; Support:</strong> SignalR tickets, Telegram, Admin</span></li>
+        </ul>
+        <div class="stage-footer-chip">
+          <span>18 Functional Reqs</span>
+          <span>Realtime + Bot</span>
+        </div>
+      </article>
+
+      <div class="stage-connector">
+        <svg width="28" height="24" viewBox="0 0 28 24" fill="none">
+          <path d="M2 12H22" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M17 6L24 12L17 18" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- STAGE 5: DEPLOYMENT & FUTURE -->
+      <article class="stage-card stage-green">
+        <div class="stage-top">
+          <div class="stage-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+          </div>
+          <span class="stage-step-pill">05 &middot; DEPLOY &amp; NEXT</span>
+        </div>
+        <h2 class="stage-title">Deployment &amp; Future</h2>
+        <ul class="stage-list">
+          <li><span class="dot"></span><span><strong>Production Host:</strong> MonsterASP (IIS) + SQL Server</span></li>
+          <li><span class="dot"></span><span><strong>Ops Config:</strong> Env secrets, GitHub, bot polling</span></li>
+          <li><span class="dot"></span><span><strong>Next AI:</strong> Paid LLM tier &amp; stronger ranking UX</span></li>
+          <li><span class="dot"></span><span><strong>Next Scale:</strong> PWA offline, alerts &amp; Arabic i18n</span></li>
+        </ul>
+        <div class="stage-footer-chip">
+          <span>&ge;99% Demo Availability</span>
+          <span>Production Live</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- BAND 2: SYSTEM ARCHITECTURE + AI COMPONENTS -->
+    <section class="middle-band">
+
+      <!-- LEFT: CLEAN ARCHITECTURE & RUNTIME FLOW -->
+      <div class="panel arch-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <div class="panel-icon" style="background: var(--blue-100); color: var(--blue-800);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+              </svg>
+            </div>
+            <h3 class="panel-title">System Architecture &mdash; Clean Architecture (.NET 9)</h3>
+          </div>
+          <span class="panel-subtitle" style="background: var(--blue-50); color: var(--blue-800); border: 1px solid var(--blue-100);">Left &rarr; Right Runtime Flow</span>
+        </div>
+
+        <div class="arch-flow">
+          <!-- Column 1: Clients -->
+          <div class="arch-col arch-col-sm">
+            <div class="arch-node node-blue">
+              <div class="arch-node-head">
+                <div class="arch-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="arch-node-title">Web Frontend</div>
+                  <div class="arch-node-sub">src/Frontend</div>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span class="arch-tag">HTML5 / CSS3</span>
+                <span class="arch-tag">Bootstrap 5</span>
+                <span class="arch-tag">Vanilla JS</span>
+                <span class="arch-tag">Dev &amp; Admin UI</span>
+              </div>
+            </div>
+
+            <div class="arch-node node-cyan">
+              <div class="arch-node-head">
+                <div class="arch-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="arch-node-title">Telegram Bot</div>
+                  <div class="arch-node-sub">Long Polling</div>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span class="arch-tag">Smart Help</span>
+                <span class="arch-tag">Tickets</span>
+                <span class="arch-tag">Payment Proof</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrow 1 -->
+          <div class="arch-arrow">
+            <svg width="26" height="24" viewBox="0 0 26 24" fill="none">
+              <path d="M2 12H21" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M16 7L22 12L16 17" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Column 2: API Host + Cross-Cutting Security -->
+          <div class="arch-col arch-col-md">
+            <div class="arch-node node-blue">
+              <div class="arch-node-head">
+                <div class="arch-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="arch-node-title">ASP.NET Core API</div>
+                  <div class="arch-node-sub">DevPilotAI.API</div>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span class="arch-tag">REST JSON /api</span>
+                <span class="arch-tag">Controllers</span>
+                <span class="arch-tag">SignalR Hubs</span>
+                <span class="arch-tag">DI Composition</span>
+              </div>
+            </div>
+
+            <div class="arch-node node-orange">
+              <div class="arch-node-head">
+                <div class="arch-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="arch-node-title">Security &amp; Middleware</div>
+                  <div class="arch-node-sub">Cross-Cutting Policies</div>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span class="arch-tag">JWT + Refresh</span>
+                <span class="arch-tag">Rate Limits</span>
+                <span class="arch-tag">Turnstile</span>
+                <span class="arch-tag">Audit Logging</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrow 2 -->
+          <div class="arch-arrow">
+            <svg width="26" height="24" viewBox="0 0 26 24" fill="none">
+              <path d="M2 12H21" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M16 7L22 12L16 17" stroke="#0891B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Column 3: Application + Domain -->
+          <div class="arch-col arch-col-md">
+            <div class="arch-node node-cyan">
+              <div class="arch-node-head">
+                <div class="arch-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="arch-node-title">Application Layer</div>
+                  <div class="arch-node-sub">DevPilotAI.Application</div>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span class="arch-tag">ProblemService</span>
+                <span class="arch-tag">Challenges</span>
+                <span class="arch-tag">Articles &amp; DTOs</span>
+                <span class="arch-tag">Interfaces</span>
+              </div>
+            </div>
+
+            <div class="arch-node node-purple">
+              <div class="arch-node-head">
+                <div class="arch-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="arch-node-title">Domain Core</div>
+                  <div class="arch-node-sub">DevPilotAI.Domain</div>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span class="arch-tag">User &middot; Problem</span>
+                <span class="arch-tag">ISoftDeletable</span>
+                <span class="arch-tag">AIUsageEvent</span>
+                <span class="arch-tag">SupportTicket</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrow 3 -->
+          <div class="arch-arrow">
+            <svg width="26" height="24" viewBox="0 0 26 24" fill="none">
+              <path d="M2 12H21" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M16 7L22 12L16 17" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Column 4: Infrastructure + Data & External APIs -->
+          <div class="arch-col arch-col-lg">
+            <div class="arch-node node-purple">
+              <div class="arch-node-head">
+                <div class="arch-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M5 12h14"/><path d="M7 17h10"/><path d="M10 21h4"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="arch-node-title">Infrastructure &amp; AI Gateway</div>
+                  <div class="arch-node-sub">EF Core 9 &middot; AIGatewayService &middot; Storage</div>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span class="arch-tag">Gemini</span>
+                <span class="arch-tag">Groq</span>
+                <span class="arch-tag">NVIDIA</span>
+                <span class="arch-tag">OpenRouter</span>
+                <span class="arch-tag">Attachments</span>
+              </div>
+            </div>
+
+            <div class="arch-node node-green">
+              <div class="arch-node-head">
+                <div class="arch-node-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="arch-node-title">SQL Server &amp; External APIs</div>
+                  <div class="arch-node-sub">MonsterASP SQL &middot; Integrated Services</div>
+                </div>
+              </div>
+              <div class="arch-tags">
+                <span class="arch-tag">SQL Server</span>
+                <span class="arch-tag">Brevo Email</span>
+                <span class="arch-tag">GitHub OAuth</span>
+                <span class="arch-tag">Paymob</span>
+                <span class="arch-tag">Turnstile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closed Learning Loop Micro-Pipeline -->
+        <div class="loop-strip">
+          <div class="loop-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            <span>Closed Learning Loop</span>
+          </div>
+          <div class="loop-steps">
+            <span class="loop-pill accent">1. Submit Code + Error</span>
+            <span style="color:#64748B; font-weight:800;">&rarr;</span>
+            <span class="loop-pill">2. Similarity Check</span>
+            <span style="color:#64748B; font-weight:800;">&rarr;</span>
+            <span class="loop-pill">3. Explain + Fix Steps</span>
+            <span style="color:#64748B; font-weight:800;">&rarr;</span>
+            <span class="loop-pill">4. Solved Feedback</span>
+            <span style="color:#64748B; font-weight:800;">&rarr;</span>
+            <span class="loop-pill">5. Knowledge Article</span>
+            <span style="color:#64748B; font-weight:800;">&rarr;</span>
+            <span class="loop-pill success">6. Challenge + GitHub</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: AI COMPONENTS & MULTI-PROVIDER GATEWAY -->
+      <div class="panel ai-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <div class="panel-icon" style="background: var(--purple-100); color: var(--purple-700);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3v1a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-1a3 3 0 0 0-3-3V6a4 4 0 0 0-4-4Z"/><path d="M9 14v5"/><path d="M15 14v5"/><path d="M12 14v7"/>
+              </svg>
+            </div>
+            <h3 class="panel-title">AI Components &amp; Orchestration</h3>
+          </div>
+          <span class="panel-subtitle" style="background: var(--purple-50); color: var(--purple-700); border: 1px solid var(--purple-100);">Multi-Provider AI Gateway</span>
+        </div>
+
+        <!-- Central AI Gateway Banner -->
+        <div class="ai-hub-banner">
+          <div class="ai-hub-left">
+            <div class="ai-hub-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="ai-hub-title">AIGatewayService</div>
+              <div class="ai-hub-sub">Task-aware routing &middot; Auto 503/rate-limit failover &middot; Cooldowns</div>
+            </div>
+          </div>
+          <div class="ai-hub-badges">
+            <span class="ai-mini-pill">Task Priority</span>
+            <span class="ai-mini-pill">Failover</span>
+          </div>
+        </div>
+
+        <!-- Top SVG Branching Connectors -->
+        <svg class="ai-connectors" viewBox="0 0 960 20" preserveAspectRatio="none" fill="none">
+          <path d="M480 0 V9" stroke="#7C3AED" stroke-width="2.2"/>
+          <path d="M160 9 H800" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+          <path d="M160 9 V20" stroke="#7C3AED" stroke-width="2.2"/>
+          <path d="M480 9 V20" stroke="#7C3AED" stroke-width="2.2"/>
+          <path d="M800 9 V20" stroke="#7C3AED" stroke-width="2.2"/>
+        </svg>
+
+        <!-- 6 AI Modules -->
+        <div class="ai-modules-grid">
+          <div class="ai-module">
+            <div class="ai-mod-head">
+              <div class="ai-mod-icon" style="background: var(--blue-100); color: var(--blue-800);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div class="ai-mod-title">Explainable Debug</div>
+            </div>
+            <div class="ai-mod-desc">Root cause, fix walkthrough &amp; structured code patch</div>
+          </div>
+
+          <div class="ai-module">
+            <div class="ai-mod-head">
+              <div class="ai-mod-icon" style="background: var(--cyan-100); color: var(--cyan-700);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="ai-mod-title">Similarity Engine</div>
+            </div>
+            <div class="ai-mod-desc">Embeddings &amp; matching to reuse prior solved bugs</div>
+          </div>
+
+          <div class="ai-module">
+            <div class="ai-mod-head">
+              <div class="ai-mod-icon" style="background: var(--purple-100); color: var(--purple-700);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </div>
+              <div class="ai-mod-title">Challenge Evaluator</div>
+            </div>
+            <div class="ai-mod-desc">AI scoring &amp; feedback on edited starter solutions</div>
+          </div>
+
+          <div class="ai-module">
+            <div class="ai-mod-head">
+              <div class="ai-mod-icon" style="background: var(--green-100); color: var(--green-700);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div class="ai-mod-title">Article Generator</div>
+            </div>
+            <div class="ai-mod-desc">Turns confirmed fixes into shareable knowledge posts</div>
+          </div>
+
+          <div class="ai-module">
+            <div class="ai-mod-head">
+              <div class="ai-mod-icon" style="background: var(--orange-100); color: var(--orange-600);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="ai-mod-title">Telegram AI Help</div>
+            </div>
+            <div class="ai-mod-desc">Smart site Q&amp;A, ticket intake &amp; payment proof</div>
+          </div>
+
+          <div class="ai-module">
+            <div class="ai-mod-head">
+              <div class="ai-mod-icon" style="background: var(--blue-100); color: var(--blue-800);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div class="ai-mod-title">AI Observability</div>
+            </div>
+            <div class="ai-mod-desc">Logs provider, model, failover &amp; p95 DurationMs</div>
+          </div>
+        </div>
+
+        <!-- Bottom SVG Merging Connectors into LLM Providers -->
+        <svg class="ai-connectors" viewBox="0 0 960 20" preserveAspectRatio="none" fill="none">
+          <path d="M160 0 V10" stroke="#A78BFA" stroke-width="2"/>
+          <path d="M480 0 V10" stroke="#A78BFA" stroke-width="2"/>
+          <path d="M800 0 V10" stroke="#A78BFA" stroke-width="2"/>
+          <path d="M160 10 H800" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+          <path d="M480 10 V20" stroke="#7C3AED" stroke-width="2.2"/>
+        </svg>
+
+        <!-- Connected Free-Tier Failover Providers -->
+        <div class="ai-providers-bar">
+          <span class="ai-prov-label">LLM Providers</span>
+          <div class="ai-prov-list">
+            <span class="prov-chip"><span class="prov-dot" style="background:#2563EB;"></span>Google Gemini</span>
+            <span class="prov-chip"><span class="prov-dot" style="background:#F97316;"></span>Groq</span>
+            <span class="prov-chip"><span class="prov-dot" style="background:#10B981;"></span>NVIDIA</span>
+            <span class="prov-chip"><span class="prov-dot" style="background:#7C3AED;"></span>OpenRouter</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BAND 3: DEVELOPMENT TIMELINE + TECHNOLOGY STACK -->
+    <section class="bottom-band">
+
+      <!-- LEFT: DEVELOPMENT TIMELINE -->
+      <div class="panel timeline-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <div class="panel-icon" style="background: var(--cyan-100); color: var(--cyan-700);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <h3 class="panel-title">Development Timeline &amp; Milestones</h3>
+          </div>
+          <span class="panel-subtitle" style="background: var(--cyan-50); color: var(--cyan-700); border: 1px solid var(--cyan-100);">Oct &ndash; Dec 2026 &middot; 6 DEPI Phases</span>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-grid">
+            <div class="timeline-rail"></div>
+
+            <div class="phase-item">
+              <div class="phase-node" style="background: linear-gradient(135deg, #1E3A8A, #2563EB);">1</div>
+              <div class="phase-date">2&ndash;16 Oct</div>
+              <div class="phase-card">
+                <div class="phase-name">Planning</div>
+                <div class="phase-keys">Proposal &middot; Plan<br/>Roles &middot; Risks &middot; KPIs</div>
+              </div>
+            </div>
+
+            <div class="phase-item">
+              <div class="phase-node" style="background: linear-gradient(135deg, #2563EB, #4F46E5);">2</div>
+              <div class="phase-date">9&ndash;16 Oct</div>
+              <div class="phase-card">
+                <div class="phase-name">Literature</div>
+                <div class="phase-keys">Related Work<br/>Positioning &middot; Gaps</div>
+              </div>
+            </div>
+
+            <div class="phase-item">
+              <div class="phase-node" style="background: linear-gradient(135deg, #6D28D9, #7C3AED);">3</div>
+              <div class="phase-date">9&ndash;16 Oct</div>
+              <div class="phase-card">
+                <div class="phase-name">Requirements</div>
+                <div class="phase-keys">Stakeholders<br/>Stories &middot; FR / NFR</div>
+              </div>
+            </div>
+
+            <div class="phase-item">
+              <div class="phase-node" style="background: linear-gradient(135deg, #0E7490, #06B6D4);">4</div>
+              <div class="phase-date">9 Oct&ndash;6 Nov</div>
+              <div class="phase-card">
+                <div class="phase-name">System Design</div>
+                <div class="phase-keys">Clean Arch &middot; ERD<br/>Diagrams &middot; UI/UX</div>
+              </div>
+            </div>
+
+            <div class="phase-item">
+              <div class="phase-node" style="background: linear-gradient(135deg, #EA580C, #F97316);">5</div>
+              <div class="phase-date">16 Oct&ndash;30 Nov</div>
+              <div class="phase-card">
+                <div class="phase-name">Implementation</div>
+                <div class="phase-keys">API &middot; AI Gateway<br/>UI &middot; Bot &middot; Deploy</div>
+              </div>
+            </div>
+
+            <div class="phase-item">
+              <div class="phase-node" style="background: linear-gradient(135deg, #047857, #10B981);">6</div>
+              <div class="phase-date">16 Oct&ndash;4 Dec</div>
+              <div class="phase-card">
+                <div class="phase-name">Testing &amp; Close</div>
+                <div class="phase-keys">Unit &amp; UAT Tests<br/>Docs &middot; Demo &middot; Slide</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: TECHNOLOGY STACK BADGES -->
+      <div class="panel stack-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <div class="panel-icon" style="background: var(--orange-100); color: var(--orange-600);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h3 class="panel-title">Technology Stack</h3>
+          </div>
+          <span class="panel-subtitle" style="background: var(--orange-50); color: var(--orange-600); border: 1px solid var(--orange-100);">Verified Production Stack</span>
+        </div>
+
+        <div class="stack-rows">
+
+          <div class="stack-row">
+            <div class="stack-cat" style="color: var(--blue-800);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>
+              <span>Backend &amp; Data</span>
+            </div>
+            <div class="stack-badges">
+              <span class="tech-badge tb-blue"><span class="tb-dot" style="background:#2563EB;"></span>.NET 9</span>
+              <span class="tech-badge tb-blue"><span class="tb-dot" style="background:#2563EB;"></span>ASP.NET Core</span>
+              <span class="tech-badge tb-blue"><span class="tb-dot" style="background:#2563EB;"></span>C#</span>
+              <span class="tech-badge tb-blue"><span class="tb-dot" style="background:#2563EB;"></span>EF Core 9</span>
+              <span class="tech-badge tb-blue"><span class="tb-dot" style="background:#2563EB;"></span>SQL Server</span>
+              <span class="tech-badge tb-blue"><span class="tb-dot" style="background:#2563EB;"></span>SignalR</span>
+              <span class="tech-badge tb-blue"><span class="tb-dot" style="background:#2563EB;"></span>JWT</span>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <div class="stack-cat" style="color: var(--cyan-700);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+              <span>Frontend &amp; Arch</span>
+            </div>
+            <div class="stack-badges">
+              <span class="tech-badge tb-cyan"><span class="tb-dot" style="background:#06B6D4;"></span>HTML5</span>
+              <span class="tech-badge tb-cyan"><span class="tb-dot" style="background:#06B6D4;"></span>CSS3</span>
+              <span class="tech-badge tb-cyan"><span class="tb-dot" style="background:#06B6D4;"></span>Bootstrap 5</span>
+              <span class="tech-badge tb-cyan"><span class="tb-dot" style="background:#06B6D4;"></span>Vanilla JavaScript</span>
+              <span class="tech-badge tb-cyan"><span class="tb-dot" style="background:#06B6D4;"></span>Clean Architecture</span>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <div class="stack-cat" style="color: var(--purple-700);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>AI Providers</span>
+            </div>
+            <div class="stack-badges">
+              <span class="tech-badge tb-purple"><span class="tb-dot" style="background:#7C3AED;"></span>Gemini</span>
+              <span class="tech-badge tb-purple"><span class="tb-dot" style="background:#7C3AED;"></span>Groq</span>
+              <span class="tech-badge tb-purple"><span class="tb-dot" style="background:#7C3AED;"></span>NVIDIA</span>
+              <span class="tech-badge tb-purple"><span class="tb-dot" style="background:#7C3AED;"></span>OpenRouter</span>
+              <span class="tech-badge tb-purple"><span class="tb-dot" style="background:#7C3AED;"></span>AI Gateway</span>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <div class="stack-cat" style="color: var(--green-700);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span>Cloud &amp; APIs</span>
+            </div>
+            <div class="stack-badges">
+              <span class="tech-badge tb-green"><span class="tb-dot" style="background:#10B981;"></span>MonsterASP</span>
+              <span class="tech-badge tb-green"><span class="tb-dot" style="background:#10B981;"></span>GitHub / OAuth</span>
+              <span class="tech-badge tb-orange"><span class="tb-dot" style="background:#F97316;"></span>Telegram Bot API</span>
+              <span class="tech-badge tb-orange"><span class="tb-dot" style="background:#F97316;"></span>Brevo</span>
+              <span class="tech-badge tb-orange"><span class="tb-dot" style="background:#F97316;"></span>Cloudflare Turnstile</span>
+              <span class="tech-badge tb-orange"><span class="tb-dot" style="background:#F97316;"></span>Paymob</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER — PROJECT OUTCOMES & DELIVERABLES
+       ========================================================= -->
+  <footer class="outcomes-bar">
+    <div class="outcomes-title-wrap">
+      <div class="outcomes-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <div>
+        <div class="outcomes-label">Project Outcomes</div>
+        <div class="outcomes-sub">DEPI Verified Deliverables</div>
+      </div>
+    </div>
+
+    <div class="outcomes-chips">
+      <div class="outcome-chip">
+        <span class="check-circle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Deployed Web App &amp; REST API</span>
+      </div>
+      <div class="outcome-chip">
+        <span class="check-circle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Multi-Provider AI Gateway</span>
+      </div>
+      <div class="outcome-chip">
+        <span class="check-circle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Knowledge Base &amp; Challenges</span>
+      </div>
+      <div class="outcome-chip">
+        <span class="check-circle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Admin Ops &amp; Realtime Support</span>
+      </div>
+      <div class="outcome-chip">
+        <span class="check-circle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>Unit &amp; UAT Test Suite</span>
+      </div>
+      <div class="outcome-chip">
+        <span class="check-circle"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span>DEPI Docs Pack (MD + DOCX)</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

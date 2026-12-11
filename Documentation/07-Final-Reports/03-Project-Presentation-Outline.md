@@ -6,7 +6,7 @@
 | **Document** | Project Presentation Outline |
 | **Version** | 1.0 |
 | **Date** | December 2026 |
-| **Prepared by** | [Member Name] |
+| **Prepared by** | DevPilot AI Team |
 
 ---
 
@@ -14,7 +14,7 @@
 
 ## Suggested slide order (10–12 slides)
 
-1. Title — DevPilot AI / DEPI Full Stack .NET / team placeholders  
+1. Title — DevPilot AI / DEPI Full Stack .NET / DevPilot AI Team  
 2. Problem  
 3. Solution overview  
 4. Key features  
